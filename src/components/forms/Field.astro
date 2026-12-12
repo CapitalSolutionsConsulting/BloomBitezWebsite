@@ -1,0 +1,107 @@
+---
+interface Option {
+  value: string;
+  label: string;
+}
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'date' | 'textarea' | 'select';
+  required?: boolean;
+  autocomplete?: string;
+  hint?: string;
+  options?: Option[];
+  placeholder?: string;
+  rows?: number;
+  min?: string;
+  maxlength?: number;
+}
+const {
+  name,
+  label,
+  type = 'text',
+  required = false,
+  autocomplete,
+  hint,
+  options = [],
+  placeholder,
+  rows = 5,
+  min,
+  maxlength,
+} = Astro.props;
+const id = `f-${name}`;
+const hintId = hint ? `${id}-hint` : undefined;
+const errId = `${id}-error`;
+const describedBy = [hintId, errId].filter(Boolean).join(' ');
+const control =
+  'mt-2 block w-full rounded-(--radius-field) border border-line bg-blush/50 px-4 text-ink placeholder:text-muted/70 transition-colors focus:border-berry focus:bg-white focus:outline-2 focus:outline-offset-0 focus:outline-berry aria-[invalid=true]:border-error';
+---
+
+<div class="field" data-field={name}>
+  <label for={id} class="block font-medium">
+    {label}
+    {required ? (
+      <span class="text-berry" aria-hidden="true">
+        {' '}
+        *
+      </span>
+    ) : (
+      <span class="text-sm font-normal text-muted"> (optional)</span>
+    )}
+  </label>
+  {hint && (
+    <p id={hintId} class="mt-1 text-sm text-muted">
+      {hint}
+    </p>
+  )}
+  {type === 'textarea' ? (
+    <textarea
+      id={id}
+      name={name}
+      rows={rows}
+      required={required}
+      aria-describedby={describedBy}
+      placeholder={placeholder}
+      maxlength={maxlength}
+      class={`${control} py-3`}
+    />
+  ) : type === 'select' ? (
+    <select
+      id={id}
+      name={name}
+      required={required}
+      aria-describedby={describedBy}
+      class={`${control} min-h-12 appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%228%22><path d=%22M1 1l5 5 5-5%22 fill=%22none%22 stroke=%22%23993257%22 stroke-width=%221.5%22/></svg>')] bg-[right_1rem_center] bg-no-repeat pr-10`}
+    >
+      <option value="">Choose one</option>
+      {options.map((o) => (
+        <option value={o.value}>{o.label}</option>
+      ))}
+    </select>
+  ) : (
+    <input
+      id={id}
+      name={name}
+      type={type}
+      required={required}
+      autocomplete={autocomplete}
+      aria-describedby={describedBy}
+      placeholder={placeholder}
+      min={min}
+      maxlength={maxlength}
+      class={`${control} min-h-12`}
+    />
+  )}
+  <p id={errId} class="mt-2 hidden items-center gap-1.5 text-sm text-error" data-error>
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+      <path
+        d="M8 4.5v4.2M8 11v.5"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+      ></path>
+    </svg>
+    <span></span>
+  </p>
+</div>

@@ -11,12 +11,14 @@ const { PUBLIC_SITE_URL } = loadEnv(process.env.NODE_ENV ?? 'production', proces
 export default defineConfig({
   site: PUBLIC_SITE_URL || 'http://localhost:4321',
   trailingSlash: 'never',
+  build: { format: 'file' },
   // Everything is prerendered except the form actions, which run on the Worker.
   output: 'static',
   adapter: cloudflare({
     // Optimise images with Sharp at build time; no Cloudflare Images binding needed.
     imageService: 'compile',
   }),
+  markdown: { syntaxHighlight: false },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/thanks'),
@@ -95,5 +97,29 @@ export default defineConfig({
   },
   security: {
     checkOrigin: true,
+    // Content Security Policy: Astro hashes its own scripts; third parties are allow-listed explicitly.
+    csp: {
+      scriptDirective: {
+        resources: [
+          "'self'",
+          'https://www.googletagmanager.com', // GA4 (only after consent)
+          'https://challenges.cloudflare.com', // Turnstile
+          'https://app.squareup.com', // Square booking widget
+          'https://*.squarecdn.com',
+        ],
+      },
+      // Inline style attributes drive motion delays and aspect ratios.
+      styleDirective: { resources: ["'self'", "'unsafe-inline'"] },
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.squarecdn.com https://*.squareup.com",
+        "font-src 'self'",
+        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://challenges.cloudflare.com https://*.squareup.com",
+        'frame-src https://challenges.cloudflare.com https://*.squareup.com https://*.square.site',
+        "form-action 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+      ],
+    },
   },
 });

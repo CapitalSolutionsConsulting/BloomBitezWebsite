@@ -6,8 +6,8 @@ import SplitFeature from '../components/sections/SplitFeature.astro';
 import BookCTA from '../components/sections/BookCTA.astro';
 import { getGallery, getSiteSettings } from '../lib/content';
 import { breadcrumbSchema } from '../lib/schema';
-import hero from '../assets/placeholders/wedding-peony-tiers.jpg';
-import lambeth from '../assets/placeholders/engagement-lambeth.jpg';
+import hero from '../assets/photos/cake-vintage-lambeth-tiers.jpg';
+import lambeth from '../assets/photos/cake-vintage-lambeth-ivory.jpg';
 
 const [weddings, settings] = await Promise.all([getGallery('weddings'), getSiteSettings()]);
 const site = Astro.site!;
@@ -29,7 +29,7 @@ const steps = [
   title="Wedding cakes"
   description={`Romantic wedding and engagement cakes in ${settings.city}: ivory tiers, fresh peonies, sugar pearls and vintage piping. Book a consultation online.`}
   image={hero}
-  imageAlt="Three-tier ivory wedding cake with fresh peonies"
+  imageAlt="Tall ivory tiered cake with vintage Lambeth-style piping"
   jsonLd={breadcrumbSchema(
     [
       { name: 'Home', path: '/' },
@@ -44,7 +44,7 @@ const steps = [
         <p class="eyebrow" data-reveal>
           Weddings & engagements
         </p>
-        <h1 class="mt-4 text-h1" data-reveal style="--reveal-delay:80ms">
+        <h1 class="mt-4 text-h1" data-split>
           A cake as considered as the day itself
         </h1>
         <p class="mt-6 max-w-md text-lead text-muted" data-reveal style="--reveal-delay:160ms">
@@ -58,7 +58,7 @@ const steps = [
       <div class="lg:col-span-7">
         <BloomImage
           src={hero}
-          alt="Three-tier ivory wedding cake dressed with fresh white peonies"
+          alt="Tall ivory cake in three tiers with vintage Lambeth-style piped swags and ruffles"
           sizes="(min-width: 1024px) 55vw, 100vw"
           aspect="5/4"
           priority
@@ -70,7 +70,7 @@ const steps = [
 
   <section class="section bg-blush" aria-labelledby="wedding-steps">
     <div class="container-content">
-      <h2 id="wedding-steps" class="text-h2">
+      <h2 id="wedding-steps" class="text-h2" data-split>
         From first conversation to first slice
       </h2>
       <ol class="mt-12 grid gap-10 md:grid-cols-4 md:gap-8">
@@ -90,7 +90,7 @@ const steps = [
   <SplitFeature
     eyebrow="Engagements"
     title="Vintage piping, modern romance"
-    image={{ src: lambeth, alt: 'Ivory engagement cake with vintage Lambeth-style piped tiers' }}
+    image={{ src: lambeth, alt: 'Ivory tiered cake covered in layered vintage Lambeth piping' }}
     reverse
     arch
   >
@@ -106,7 +106,7 @@ const steps = [
   <section class="section pt-0" aria-labelledby="wedding-gallery">
     <div class="container-wide">
       <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="wedding-gallery" class="text-h2">
+        <h2 id="wedding-gallery" class="text-h2" data-split>
           Recent wedding cakes
         </h2>
         <Button href="/gallery?category=weddings" variant="text">

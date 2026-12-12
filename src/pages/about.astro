@@ -8,8 +8,8 @@ import BookCTA from '../components/sections/BookCTA.astro';
 import Button from '../components/ui/Button.astro';
 import { getPage, getSiteSettings } from '../lib/content';
 import { breadcrumbSchema } from '../lib/schema';
-import portrait from '../assets/placeholders/about-portrait.jpg';
-import cupcakes from '../assets/placeholders/cupcakes-rose-board.jpg';
+import portrait from '../assets/photos/cake-lavender-roses-detail.jpg';
+import cupcakes from '../assets/photos/cupcakes-sage-roses-tulips.jpg';
 
 const [page, settings] = await Promise.all([getPage('about'), getSiteSettings()]);
 const { Content } = page;
@@ -33,7 +33,7 @@ const site = Astro.site!;
       <div class="md:col-span-5">
         <BloomImage
           src={portrait}
-          alt="Portrait of the Bloom Bitez cake artist"
+          alt="Close-up of piped lavender buttercream roses and a gold butterfly"
           sizes="(min-width: 768px) 38vw, 90vw"
           class="[border-radius:999px_999px_2px_2px]"
           priority
@@ -54,7 +54,7 @@ const site = Astro.site!;
   <SplitFeature
     eyebrow="Based in Ottawa"
     title={`Made in ${settings.city}, ${settings.region}`}
-    image={{ src: cupcakes, alt: 'Cupcakes topped with piped buttercream roses on a marble board' }}
+    image={{ src: cupcakes, alt: 'Sage buttercream roses and ivory tulip cupcakes in a white box' }}
     tone="blush"
     reverse
   >

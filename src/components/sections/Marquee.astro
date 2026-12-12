@@ -1,0 +1,69 @@
+---
+/**
+ * Slow ribbon of words between sections. Constant motion, so linear easing.
+ * Pauses on hover; static (and centred) with reduced motion. Duplicated for a seamless loop,
+ * the copy is hidden from assistive tech.
+ */
+import BlossomMark from '../brand/BlossomMark.astro';
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<div class="marquee border-y border-line bg-buttercream py-5" role="presentation">
+  <div class="marquee__track">
+    {[0, 1].map((copy) => (
+      <ul class="marquee__group" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {items.map((item) => (
+          <li class="flex items-center gap-8 pr-8">
+            <span class="font-display text-[1.6rem] italic leading-none text-ink md:text-[2rem]">
+              {item}
+            </span>
+            <BlossomMark size={18} />
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+  }
+  .marquee__group {
+    display: flex;
+    flex: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee__track {
+      animation: marquee 48s linear infinite;
+    }
+    .marquee:hover .marquee__track {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      width: 100%;
+      justify-content: center;
+    }
+    .marquee__group + .marquee__group {
+      display: none;
+    }
+    .marquee__group {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

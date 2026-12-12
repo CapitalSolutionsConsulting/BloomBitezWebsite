@@ -5,6 +5,7 @@ import SEO, { type SeoProps } from '../components/layout/SEO.astro';
 import SiteHeader from '../components/layout/SiteHeader.astro';
 import SiteFooter from '../components/layout/SiteFooter.astro';
 import Analytics from '../components/layout/Analytics.astro';
+import PageLoader from '../components/brand/PageLoader.astro';
 
 type Props = SeoProps;
 const props = Astro.props;
@@ -23,11 +24,19 @@ const props = Astro.props;
     <Font cssVariable="--font-dm-sans" preload />
     <script is:inline>
       document.documentElement.classList.add('js');
+      // First page of the session shows the branded loader (see PageLoader.astro).
+      try {
+        if (sessionStorage.getItem('bb-loaded') !== '1') {
+          sessionStorage.setItem('bb-loaded', '1');
+          document.documentElement.classList.add('bb-loading');
+        }
+      } catch (e) {}
     </script>
     <SEO {...props} />
     <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col">
+    <PageLoader />
     <a
       href="#main"
       class="sr-only z-50 rounded-full bg-ink px-5 py-3 text-buttercream focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -41,8 +50,27 @@ const props = Astro.props;
     <SiteFooter />
     <Analytics />
     <script>
-      // Scroll reveal: progressive enhancement for [data-reveal] elements.
-      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      // Split headings into masked words (text-only headings marked data-split).
+      document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+        const text = el.textContent?.trim().replace(/\s+/g, ' ') ?? '';
+        if (!text || el.children.length) return;
+        el.setAttribute('aria-label', text);
+        el.textContent = '';
+        text.split(' ').forEach((word, i) => {
+          const w = document.createElement('span');
+          w.className = 'split-w';
+          w.setAttribute('aria-hidden', 'true');
+          const inner = document.createElement('span');
+          inner.style.setProperty('--wi', String(i));
+          inner.textContent = word;
+          w.appendChild(inner);
+          el.appendChild(w);
+          el.appendChild(document.createTextNode(' '));
+        });
+      });
+
+      // Scroll reveal: progressive enhancement for [data-reveal] and [data-split] elements.
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal], [data-split]');
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce || !('IntersectionObserver' in window)) {
         items.forEach((el) => el.classList.add('is-visible'));

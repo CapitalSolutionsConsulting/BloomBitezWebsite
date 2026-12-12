@@ -14,4 +14,9 @@
     "binding": "ASSETS",
   },
   "observability": { "enabled": true },
+  // Public URLs: https://bloombitezwebsite.<account-subdomain>.workers.dev, plus a preview URL per PR build.
+  "workers_dev": true,
+  "preview_urls": true,
+  // Required by `npx wrangler preview`, which Workers Builds runs on non-production branches. Empty is valid.
+  "previews": {},
 }

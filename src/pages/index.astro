@@ -7,11 +7,16 @@ import BookingSteps from '../components/sections/BookingSteps.astro';
 import InstagramStrip from '../components/sections/InstagramStrip.astro';
 import BookCTA from '../components/sections/BookCTA.astro';
 import Button from '../components/ui/Button.astro';
+import Marquee from '../components/sections/Marquee.astro';
+import VideoReel from '../components/sections/VideoReel.astro';
+import reelCoral from '../assets/photos/video-coral-cupcakes.jpg';
+import reelSage from '../assets/photos/video-sage-cupcake-box.jpg';
+import reelLavender from '../assets/photos/video-lavender-rose-cake-detail.jpg';
 import TestimonialQuote from '../components/sections/TestimonialQuote.astro';
 import { getCreations, getSiteSettings, getTestimonials } from '../lib/content';
 import { organizationSchema, websiteSchema } from '../lib/schema';
-import hero from '../assets/placeholders/hero-peony-wedding.jpg';
-import piping from '../assets/placeholders/feature-piping-detail.jpg';
+import hero from '../assets/photos/video-lavender-rose-cake.jpg';
+import piping from '../assets/photos/cupcakes-tulip-rose-detail.jpg';
 
 const [creations, settings, testimonials] = await Promise.all([
   getCreations(),
@@ -28,8 +33,14 @@ const site = Astro.site!;
 >
   <HeroReveal
     image={hero}
-    imageAlt="Three-tier ivory wedding cake dressed with fresh white peonies"
+    imageAlt="Ivory birthday cake ringed with piped lavender roses and gold butterflies"
     eyebrow={`${settings.city} cake studio`}
+    video={{
+      webm: '/media/lavender-rose-cake.webm',
+      mp4: '/media/lavender-rose-cake.mp4',
+      webmSmall: '/media/lavender-rose-cake-720.webm',
+      mp4Small: '/media/lavender-rose-cake-720.mp4',
+    }}
   >
     <Fragment slot="intro">
       Floral cupcakes and custom cakes, every petal piped by hand, for birthdays, showers and
@@ -37,12 +48,21 @@ const site = Astro.site!;
     </Fragment>
   </HeroReveal>
 
-  <section class="section pt-8 md:pt-12" aria-labelledby="intro-title">
+  <Marquee
+    items={[
+      'Floral cupcakes',
+      'Custom cakes',
+      'Hand-piped buttercream',
+      `Made in ${settings.city}`,
+    ]}
+  />
+
+  <section class="section" aria-labelledby="intro-title">
     <div class="container-text text-center">
       <p class="eyebrow" data-reveal>
         Made by hand in {settings.city}
       </p>
-      <h2 id="intro-title" class="mt-5 text-h2" data-reveal style="--reveal-delay:80ms">
+      <h2 id="intro-title" class="mt-5 text-h2" data-split>
         Buttercream roses, tulips and dahlias, piped one petal at a time and made around your
         celebration.
       </h2>
@@ -52,7 +72,7 @@ const site = Astro.site!;
   <section class="section pt-0" aria-labelledby="creations-title">
     <div class="container-wide">
       <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="creations-title" class="text-h2">
+        <h2 id="creations-title" class="text-h2" data-split>
           What we make
         </h2>
         <Button href="/creations" variant="text">
@@ -78,7 +98,10 @@ const site = Astro.site!;
   <SplitFeature
     eyebrow="The craft"
     title="Every flower is piped by hand"
-    image={{ src: piping, alt: 'Close-up of a buttercream rose being piped onto a cupcake' }}
+    image={{
+      src: piping,
+      alt: 'Detail of piped ivory buttercream tulips beside a sage green rose',
+    }}
     tone="blush"
     arch
   >
@@ -90,6 +113,30 @@ const site = Astro.site!;
       Our story
     </Button>
   </SplitFeature>
+
+  <VideoReel
+    title="Watch the petals come to life"
+    clips={[
+      {
+        name: 'coral-cupcakes',
+        poster: reelCoral,
+        label: 'Slow pan across coral cupcakes piped as roses, dahlias and chrysanthemums',
+        caption: 'Coral dahlias and roses',
+      },
+      {
+        name: 'sage-cupcake-box',
+        poster: reelSage,
+        label: 'Slow pan across a box of sage rose and ivory tulip cupcakes',
+        caption: 'Sage roses and ivory tulips',
+      },
+      {
+        name: 'lavender-rose-cake-detail',
+        poster: reelLavender,
+        label: 'Close pan around an ivory cake with lavender roses and gold butterflies',
+        caption: 'Lavender roses, gold butterflies',
+      },
+    ]}
+  />
 
   {testimonials.length > 0 && <TestimonialQuote />}
 

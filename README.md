@@ -2,7 +2,7 @@
 
 The brand website for **Bloom Bitez**, an Ottawa studio making floral cupcakes and custom cakes. It is built with Astro and deployed to Cloudflare Workers. Customers book a date and pay a deposit through Square Appointments.
 
-> **Status:** the build is complete, with **labelled placeholders** wherever client photos, copy or business details are still missing. See [Before launch](#before-launch-client-checklist).
+> **Status:** the build is complete. Photos and videos come from the client's Google Photos album; **labelled placeholders** remain only where copy or business details are still missing. See [Before launch](#before-launch-client-checklist).
 
 ## Stack
 
@@ -48,7 +48,7 @@ src/
   actions/index.ts          Astro Actions: enquiry + contact (Zod, Turnstile, Resend)
   assets/
     fonts/                  Self-hosted variable fonts + OFL licences
-    placeholders/           Labelled placeholder photos (replace with approved client photos)
+    photos/                 Client photos (2560 px masters from the Google Photos album) and video posters
   components/
     booking/BookingEmbed    Square calendar (link + on-demand widget)
     brand/                  Logo (placeholder wordmark), BlossomMark motif
@@ -86,7 +86,9 @@ All copy and business facts live in `src/content/`, not in components.
 | `testimonials` | `testimonials/testimonials.json` | Empty until the client provides testimonials **with customer permission** (`approved: true` is required by the schema)                                          |
 | `pages`        | `pages/*.md`                     | About, booking policy and privacy policy. `draft: true` shows a visible "awaiting client" notice                                                                |
 
-**Replacing placeholder photos:** put the original high-resolution file in `src/assets/` (for example `src/assets/photos/peony-wedding.jpg`), point the matching entry at it, and set `placeholder: false`. Astro generates every size and format automatically. Use the original phone files, not Instagram downloads: Instagram copies are about 1080 px wide and look soft on large screens.
+**Videos:** short silent clips live in `public/media/` as WebM (VP9) plus MP4 (H.264) at 1080 px wide, with a 720 px hero variant for phones. Re-encode new clips with ffmpeg the same way (no audio, `-movflags +faststart`).
+
+**Adding photos:** put the original high-resolution file in `src/assets/` (for example `src/assets/photos/peony-wedding.jpg`), point the matching entry at it, and set `placeholder: false`. Astro generates every size and format automatically. Use the original phone files, not Instagram downloads: Instagram copies are about 1080 px wide and look soft on large screens.
 
 **Replacing the logo:** `src/components/brand/Logo.astro` is a typeset stand-in. Swap in the client's SVG when it arrives.
 
@@ -156,7 +158,9 @@ For local testing, Cloudflare publishes Turnstile [test keys](https://developers
 ## Before launch: client checklist
 
 - [ ] Logo as SVG, plus exact brand colours if available
-- [ ] Original full-resolution photos, with permission to publish (replace every placeholder)
+- [x] Original photos from the client's Google Photos album (Dec 2026)
+- [ ] Confirm the two vintage Lambeth cakes may be shown under Weddings
+- [ ] Owner portrait for the About page (a cake close-up stands in)
 - [ ] Optional: short phone videos of piping, for the home hero (`HeroReveal` accepts `video`)
 - [ ] Owner name and story for About, plus a portrait
 - [ ] Product details: sizes, servings, flavours, fillings, dietary and allergen statement, starting prices (optional)

@@ -1,0 +1,165 @@
+---
+/**
+ * Branded loading screen, shown once per browser session on the first page a visitor opens.
+ * The blossom petals open one by one, the wordmark rises, and a thin gold line fills; then the
+ * curtain lifts upward. It is decorative only: content is in the DOM underneath and the overlay
+ * is aria-hidden and click-through once it starts leaving.
+ *
+ * Timing (Emil Kowalski "animate" skill, delight tier: rare, first-visit only):
+ * at most ~1.4s total, leaves on window load (min 900ms so the bloom completes),
+ * strong ease-out for entrances, ease-in-out for the curtain move.
+ * Reduced motion: a short opacity fade, no movement.
+ */
+import BlossomMark from './BlossomMark.astro';
+---
+
+<div id="bb-loader" class="bb-loader" aria-hidden="true">
+  <div class="bb-loader__inner">
+    <BlossomMark size={56} class="bb-loader__mark" />
+    <p class="bb-loader__word font-display">
+      <span class="italic">Bloom</span> Bitez
+    </p>
+    <span class="bb-loader__line"></span>
+  </div>
+</div>
+
+<script>
+  // The <head> script in BaseLayout decides (before first paint) whether this is the first
+  // page of the session and adds html.bb-loading. This bundled script only handles the exit.
+  const root = document.documentElement;
+  const el = document.getElementById('bb-loader');
+  if (el && !root.classList.contains('bb-loading')) {
+    el.remove();
+  } else if (el) {
+    const start = performance.now();
+    let done = false;
+    const leave = () => {
+      if (done) return;
+      done = true;
+      const wait = Math.max(0, 900 - (performance.now() - start));
+      setTimeout(() => {
+        el.classList.add('is-leaving');
+        root.classList.remove('bb-loading');
+        setTimeout(() => el.remove(), 800);
+      }, wait);
+    };
+    if (document.readyState === 'complete') leave();
+    else window.addEventListener('load', leave, { once: true });
+    setTimeout(leave, 1400);
+  }
+</script>
+
+<style>
+  .bb-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--color-blush);
+    pointer-events: none;
+  }
+  /* The loader only exists for first visits; without JS it is never shown. */
+  :global(html:not(.bb-loading)) .bb-loader:not(.is-leaving) {
+    display: none;
+  }
+  /* Safety net: if scripts fail, the curtain still disappears after 3s. */
+  :global(html.bb-loading) .bb-loader {
+    animation: bb-gone 1ms 3s forwards;
+  }
+  @keyframes bb-gone {
+    to {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+  .bb-loader__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .bb-loader__word {
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+    line-height: 1;
+    color: var(--color-ink);
+    letter-spacing: -0.01em;
+  }
+  .bb-loader__line {
+    display: block;
+    width: 7rem;
+    height: 1px;
+    background: var(--color-gold);
+    transform-origin: left center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bb-loader :global(.blossom__petal) {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: bb-petal 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
+      animation-delay: calc(var(--i) * 70ms);
+    }
+    .bb-loader :global(circle) {
+      animation: bb-fade 400ms 300ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+    .bb-loader__mark {
+      animation: bb-turn 1200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+    .bb-loader__word {
+      animation: bb-rise 700ms 250ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+    .bb-loader__line {
+      animation: bb-line 900ms 300ms cubic-bezier(0.77, 0, 0.175, 1) both;
+    }
+    .bb-loader.is-leaving {
+      transform: translateY(-100%);
+      transition: transform 700ms cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .bb-loader.is-leaving .bb-loader__inner {
+      opacity: 0;
+      transform: translateY(-1.5rem);
+      transition:
+        opacity 300ms cubic-bezier(0.23, 1, 0.32, 1),
+        transform 500ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bb-loader.is-leaving {
+      opacity: 0;
+      transition: opacity 300ms ease;
+    }
+  }
+
+  @keyframes bb-petal {
+    from {
+      opacity: 0;
+      scale: 0.4;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @keyframes bb-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes bb-turn {
+    from {
+      rotate: -40deg;
+    }
+  }
+  @keyframes bb-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+    }
+  }
+  @keyframes bb-line {
+    from {
+      transform: scaleX(0);
+    }
+  }
+</style>

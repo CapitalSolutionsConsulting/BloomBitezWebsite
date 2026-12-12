@@ -6,17 +6,16 @@ order: 1
 galleryCategory: weddings
 bookingLabel: Book a wedding consultation
 cover:
-  src: ../../assets/placeholders/wedding-peony-tiers.jpg
-  alt: Three-tier ivory wedding cake dressed with fresh white peonies
-  placeholder: true
+  src: ../../assets/photos/cake-vintage-lambeth-tiers.jpg
+  alt: Tall ivory tiered cake with vintage Lambeth-style piped swags and ruffles
 hoverImage:
-  src: ../../assets/placeholders/wedding-intimate-pearl.jpg
-  alt: Single-tier ivory wedding cake with sugar pearls and baby's breath
-  placeholder: true
+  src: ../../assets/photos/cake-rose-crown-drip.jpg
+  alt: White drip cake crowned with piped pink and ivory roses
 images:
-  - src: ../../assets/placeholders/engagement-lambeth.jpg
-    alt: Ivory engagement cake with vintage Lambeth-style piped tiers
-    placeholder: true
+  - src: ../../assets/photos/cake-vintage-lambeth-ivory.jpg
+    alt: Ivory tiered cake covered in layered vintage Lambeth piping
+  - src: ../../assets/photos/dessert-table-roses.jpg
+    alt: Ivory cake and rose-topped cupcakes on a gold tiered stand
 highlights:
   - Intimate single tiers to grand multi-tier cakes
   - Fresh florals, sugar pearls or hand-piped buttercream flowers

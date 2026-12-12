@@ -48,6 +48,9 @@
   --radius-field: 8px;
 
   --ease-bloom: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Strong curves from Emil Kowalski's animation guidance: entrances, and on-screen moves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --shadow-soft: 0 24px 48px -24px rgb(31 20 24 / 0.25);
 }
 
@@ -214,6 +217,82 @@
       to {
         translate: 0 5%;
       }
+    }
+  }
+}
+
+/* ---------- Motion, round two: split headings, press feedback, page transitions ---------- */
+
+/* Headings marked data-split rise word by word through a mask, once, when scrolled into view. */
+[data-split] .split-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+[data-split] .split-w > span {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-split] .split-w > span {
+    transform: translateY(110%);
+    transition: transform 900ms var(--ease-out);
+    transition-delay: calc(min(var(--wi), 12) * 45ms);
+  }
+  .js [data-split].is-visible .split-w > span {
+    transform: none;
+  }
+
+  /* Hold the hero entrance until the first-visit loader lifts. */
+  html.bb-loading .hero-rise,
+  html.bb-loading .hero-zoom :where(img, video),
+  html.bb-loading video.hero-zoom,
+  html.bb-loading .hero-arch path {
+    animation-play-state: paused !important;
+  }
+
+  /* Press feedback on buttons and pill links */
+  a.rounded-full,
+  button.rounded-full {
+    transition-property: color, background-color, border-color, transform;
+  }
+  a.rounded-full:active,
+  button.rounded-full:active {
+    transform: scale(0.97);
+    transition-duration: 160ms;
+  }
+
+  /* Gentle zoom on linked photos, only for real pointers */
+  @media (hover: hover) and (pointer: fine) {
+    a:hover > .bloom-image img,
+    a:hover .bloom-image > picture img {
+      transform: scale(1.04);
+    }
+    .bloom-image img {
+      transition: transform 900ms var(--ease-out);
+    }
+  }
+
+  /* Cross-document page transitions in supporting browsers: a soft crossfade with a slight lift. */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: vt-out 220ms var(--ease-out) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 380ms var(--ease-out) both;
+  }
+  @keyframes vt-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes vt-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
     }
   }
 }

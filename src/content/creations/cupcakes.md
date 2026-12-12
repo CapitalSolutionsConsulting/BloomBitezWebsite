@@ -5,17 +5,16 @@ summary: Roses, tulips and dahlias piped in buttercream, boxed and ready to gift
 order: 3
 galleryCategory: cupcakes
 cover:
-  src: ../../assets/placeholders/cupcakes-rose-board.jpg
-  alt: Cupcakes topped with piped buttercream roses in coral and pink on a marble board
-  placeholder: true
+  src: ../../assets/photos/cupcakes-spring-tulips-mums.jpg
+  alt: Overhead spread of cupcakes piped with pink tulips, yellow mums, roses and lavender blooms
 hoverImage:
-  src: ../../assets/placeholders/cupcakes-tulip-rose.jpg
-  alt: Birthday cupcakes piped with pink tulips and ivory roses
-  placeholder: true
+  src: ../../assets/photos/cupcakes-tulip-closeup.jpg
+  alt: Close-up of cupcakes with ivory buttercream tulips and sage roses
 images:
-  - src: ../../assets/placeholders/cupcakes-box-dozen.jpg
-    alt: Gift box of twelve cupcakes with navy, pink and coral buttercream flowers
-    placeholder: true
+  - src: ../../assets/photos/cupcakes-box-roses-tulips.jpg
+    alt: Gift box of twelve cupcakes piped with pink roses, tulips and yellow mums
+  - src: ../../assets/photos/cupcakes-coral-blooms.jpg
+    alt: Coral and orange cupcakes piped as roses, dahlias and chrysanthemums
 highlights:
   - Hand-piped roses, tulips and dahlias
   - Colours matched to your event

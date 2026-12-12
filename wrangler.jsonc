@@ -14,4 +14,7 @@
     "binding": "ASSETS",
   },
   "observability": { "enabled": true },
+  // Public URLs: https://bloombitezwebsite.<account-subdomain>.workers.dev, plus a preview URL per PR build.
+  "workers_dev": true,
+  "preview_urls": true,
 }

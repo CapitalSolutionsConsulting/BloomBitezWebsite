@@ -1,0 +1,51 @@
+---
+import { getPublishedFaqs } from '../../lib/content';
+interface Props {
+  heading?: string;
+}
+const { heading = 'Questions, answered' } = Astro.props;
+const faqs = await getPublishedFaqs();
+---
+
+{faqs.length > 0 && (
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container-text">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title" class="mt-4 text-h2">
+        {heading}
+      </h2>
+      <div class="mt-10 divide-y divide-line border-y border-line">
+        {faqs.map((faq) => (
+          <details class="faq group py-2">
+            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-3 text-lg font-medium">
+              {faq.data.question}
+              <span class="faq-icon relative h-4 w-4 flex-none" aria-hidden="true" />
+            </summary>
+            <p class="pb-5 text-muted">{faq.data.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    background: var(--color-berry);
+    transition: transform 0.3s var(--ease-bloom);
+  }
+  .faq-icon::after {
+    transform: rotate(90deg);
+  }
+  details[open] .faq-icon::after {
+    transform: rotate(0deg);
+  }
+</style>

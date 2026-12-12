@@ -1,0 +1,209 @@
+---
+import { getImage } from 'astro:assets';
+import BloomImage from '../media/BloomImage.astro';
+import { getGallery, galleryCategoryLabels, type GalleryCategory } from '../../lib/content';
+
+const items = await getGallery();
+const categories = Object.entries(galleryCategoryLabels) as [GalleryCategory, string][];
+const large = await Promise.all(
+  items.map((item) =>
+    getImage({
+      src: item.data.image,
+      width: Math.min(2000, item.data.image.width),
+      format: 'webp',
+    }),
+  ),
+);
+---
+
+<div class="gallery container-wide" data-gallery>
+  <div class="flex flex-wrap gap-2" role="group" aria-label="Filter gallery">
+    <button type="button" class="chip" aria-pressed="true" data-filter="all">
+      All
+    </button>
+    {categories.map(([value, label]) => (
+      <button type="button" class="chip" aria-pressed="false" data-filter={value}>
+        {label}
+      </button>
+    ))}
+  </div>
+  <p class="sr-only" aria-live="polite" data-gallery-status></p>
+
+  <ul class="mt-10 columns-2 gap-3 md:columns-3 md:gap-5 xl:columns-4">
+    {items.map((item, i) => (
+      <li class="mb-3 break-inside-avoid md:mb-5" data-category={item.data.category}>
+        <button
+          type="button"
+          class="group block w-full text-left"
+          data-lightbox-src={large[i]?.src}
+          data-lightbox-alt={item.data.alt}
+          data-lightbox-title={item.data.title}
+          aria-label={`View larger: ${item.data.title}`}
+        >
+          <BloomImage
+            src={item.data.image}
+            alt={item.data.alt}
+            sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw"
+            widths={[360, 540, 720, 1080]}
+            reveal="fade"
+            imgClass="transition-transform duration-700 ease-(--ease-bloom) group-hover:scale-[1.03]"
+          />
+          <span class="mt-2 block text-sm text-muted">{item.data.title}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <dialog class="lightbox" aria-label="Image viewer" data-lightbox>
+    <div class="flex h-full w-full flex-col items-center justify-center gap-4 p-4 md:p-10">
+      <img
+        class="max-h-[80vh] w-auto max-w-full rounded-(--radius-image) object-contain"
+        alt=""
+        data-lightbox-img
+      />
+      <p class="text-buttercream" data-lightbox-caption></p>
+    </div>
+    <button type="button" class="lb-btn top-4 right-4" data-lightbox-close aria-label="Close">
+      ✕
+    </button>
+    <button
+      type="button"
+      class="lb-btn top-1/2 left-3 -translate-y-1/2"
+      data-lightbox-prev
+      aria-label="Previous image"
+    >
+      ←
+    </button>
+    <button
+      type="button"
+      class="lb-btn top-1/2 right-3 -translate-y-1/2"
+      data-lightbox-next
+      aria-label="Next image"
+    >
+      →
+    </button>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+    const chips = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const items = Array.from(root.querySelectorAll<HTMLLIElement>('li[data-category]'));
+    const status = root.querySelector('[data-gallery-status]');
+    const dialog = root.querySelector<HTMLDialogElement>('[data-lightbox]');
+    const img = root.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    const caption = root.querySelector('[data-lightbox-caption]');
+    let index = 0;
+    let lastFocus: HTMLElement | null = null;
+
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const filter = chip.dataset.filter;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        let shown = 0;
+        items.forEach((li) => {
+          const show = filter === 'all' || li.dataset.category === filter;
+          li.hidden = !show;
+          if (show) shown++;
+          li.querySelector('[data-reveal]')?.classList.add('is-visible');
+        });
+        if (status) status.textContent = `Showing ${shown} photos`;
+      }),
+    );
+
+    const initial = new URLSearchParams(window.location.search).get('category');
+    if (initial)
+      root.querySelector<HTMLButtonElement>(`[data-filter="${CSS.escape(initial)}"]`)?.click();
+
+    const visible = () =>
+      items.filter((li) => !li.hidden).map((li) => li.querySelector<HTMLButtonElement>('button')!);
+
+    const show = (i: number) => {
+      const list = visible();
+      if (!list.length || !img || !caption) return;
+      index = (i + list.length) % list.length;
+      const btn = list[index]!;
+      img.src = btn.dataset.lightboxSrc ?? '';
+      img.alt = btn.dataset.lightboxAlt ?? '';
+      caption.textContent = btn.dataset.lightboxTitle ?? '';
+    };
+
+    items.forEach((li) =>
+      li.querySelector('button')?.addEventListener('click', (e) => {
+        lastFocus = e.currentTarget as HTMLElement;
+        show(visible().indexOf(e.currentTarget as HTMLButtonElement));
+        dialog?.showModal();
+      }),
+    );
+
+    root.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog?.close());
+    root.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => show(index - 1));
+    root.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(index + 1));
+    dialog?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    dialog?.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog?.addEventListener('close', () => lastFocus?.focus());
+
+    let startX = 0;
+    dialog?.addEventListener('touchstart', (e) => (startX = e.touches[0]?.clientX ?? 0), {
+      passive: true,
+    });
+    dialog?.addEventListener('touchend', (e) => {
+      const dx = (e.changedTouches[0]?.clientX ?? 0) - startX;
+      if (Math.abs(dx) > 50) show(dx < 0 ? index + 1 : index - 1);
+    });
+  });
+</script>
+
+<style>
+  .chip {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    font-size: 0.95rem;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s;
+  }
+  .chip:hover {
+    border-color: var(--color-berry);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-buttercream);
+  }
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: rgb(31 20 24 / 0.94);
+    border: 0;
+  }
+  .lightbox::backdrop {
+    background: transparent;
+  }
+  .lb-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: rgb(251 247 241 / 0.12);
+    color: var(--color-buttercream);
+    font-size: 1.25rem;
+  }
+  .lb-btn:hover {
+    background: rgb(251 247 241 / 0.24);
+  }
+</style>

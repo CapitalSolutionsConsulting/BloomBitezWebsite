@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Placeholder from '../components/ui/Placeholder.astro';
+import { getPage } from '../lib/content';
+
+export function getStaticPaths() {
+  return [{ params: { legal: 'policies' } }, { params: { legal: 'privacy' } }];
+}
+
+const { legal } = Astro.params;
+const page = await getPage(legal);
+const { Content } = page;
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <article class="container-text pt-14 pb-24 md:pt-24">
+    <p class="eyebrow">Policies</p>
+    <h1 class="mt-4 text-h1">{page.title}</h1>
+    {page.draft && (
+      <div class="mt-8">
+        <Placeholder label="Draft, awaiting client review">
+          This page is a draft and must be reviewed by Bloom Bitez before launch.
+        </Placeholder>
+      </div>
+    )}
+    <div class="prose-bloom mt-10 text-muted">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

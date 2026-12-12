@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import GalleryGrid from '../components/gallery/GalleryGrid.astro';
+import BookCTA from '../components/sections/BookCTA.astro';
+import { getSiteSettings } from '../lib/content';
+import { breadcrumbSchema } from '../lib/schema';
+const settings = await getSiteSettings();
+const site = Astro.site!;
+---
+
+<BaseLayout
+  title="Gallery"
+  description={`A portfolio of Bloom Bitez wedding cakes, celebration cakes and floral cupcakes from ${settings.city}.`}
+  jsonLd={breadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Gallery', path: '/gallery' },
+    ],
+    site,
+  )}
+>
+  <PageHeader
+    eyebrow="Gallery"
+    title="A garden of past celebrations"
+    intro="Weddings, birthdays, showers and cupcakes. Tap any photo to see it larger."
+  />
+  <div class="pb-24">
+    <GalleryGrid />
+  </div>
+  <BookCTA />
+</BaseLayout>

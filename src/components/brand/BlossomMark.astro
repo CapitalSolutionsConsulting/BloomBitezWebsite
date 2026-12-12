@@ -20,20 +20,18 @@ const petals = [0, 72, 144, 216, 288];
 >
   {title && <title>{title}</title>}
   <g transform="translate(20 20)">
-    {
-      petals.map((deg, i) => (
-        <ellipse
-          class="blossom__petal"
-          style={`--i:${i}`}
-          cx="0"
-          cy="-9"
-          rx="6.5"
-          ry="9"
-          transform={`rotate(${deg})`}
-          fill="var(--color-blossom)"
-        />
-      ))
-    }
+    {petals.map((deg, i) => (
+      <ellipse
+        class="blossom__petal"
+        style={`--i:${i}`}
+        cx="0"
+        cy="-9"
+        rx="6.5"
+        ry="9"
+        transform={`rotate(${deg})`}
+        fill="var(--color-blossom)"
+      />
+    ))}
     <circle cx="0" cy="0" r="3.4" fill="var(--color-berry)"></circle>
   </g>
 </svg>

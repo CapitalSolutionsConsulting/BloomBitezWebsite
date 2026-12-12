@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, type SchemaContext } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -13,7 +13,7 @@ import { z } from 'astro/zod';
  * replace these local loaders later without touching any component.
  */
 
-const imageRef = ({ image }: { image: () => z.ZodType }) =>
+const imageRef = ({ image }: SchemaContext) =>
   z.object({
     src: image(),
     alt: z.string().min(1),
@@ -53,7 +53,7 @@ const gallery = defineCollection({
       placeholder: z.boolean().default(false),
       featured: z.boolean().default(false),
       /** Instagram post this photo came from, for provenance/permission tracking. */
-      source: z.string().url().optional(),
+      source: z.url().optional(),
       postedOn: z.coerce.date().optional(),
     }),
 });
@@ -103,8 +103,8 @@ const settings = defineCollection({
     city: z.string(),
     region: z.string(),
     country: z.string(),
-    instagram: z.object({ handle: z.string(), url: z.string().url() }),
-    email: z.string().email().optional(),
+    instagram: z.object({ handle: z.string(), url: z.url() }),
+    email: z.email().optional(),
     phone: z.string().optional(),
     serviceArea: z.string().optional(),
     /** Set only when the client confirms a public address or pickup location. */

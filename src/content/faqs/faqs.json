@@ -1,10 +1,58 @@
 [
-  { "id": "how-to-book", "order": 1, "status": "published", "question": "How do I book a cake?", "answer": "Choose your order type on the booking page, pick an available date from the calendar and pay your deposit online to hold it. You'll get a confirmation email straight away, and we'll follow up to finalise your design." },
-  { "id": "custom-designs", "order": 2, "status": "published", "question": "Can you make a design I've seen elsewhere, or match my colours?", "answer": "Yes. Every cake is made to order, so send your inspiration photos, colours and theme with your booking or enquiry and we'll design around them." },
-  { "id": "questions-first", "order": 3, "status": "published", "question": "I have questions before booking. How do I reach you?", "answer": "Use the enquiry form on the booking page or the contact page, or send a DM on Instagram." },
-  { "id": "lead-time", "order": 10, "status": "draft", "question": "How far in advance should I order?", "answer": "TO CONFIRM WITH CLIENT: lead times for cupcakes, celebration cakes and wedding cakes." },
-  { "id": "deposit", "order": 11, "status": "draft", "question": "How much is the deposit, and is it refundable?", "answer": "TO CONFIRM WITH CLIENT: deposit amount per order type and refund rules." },
-  { "id": "pickup-delivery", "order": 12, "status": "draft", "question": "Do you deliver?", "answer": "TO CONFIRM WITH CLIENT: pickup location/area and delivery options." },
-  { "id": "allergens", "order": 13, "status": "draft", "question": "Do you offer allergy-friendly options?", "answer": "TO CONFIRM WITH CLIENT: dietary options and allergen statement." },
-  { "id": "flavours", "order": 14, "status": "draft", "question": "What flavours do you offer?", "answer": "TO CONFIRM WITH CLIENT: flavour and filling menu (one confirmed so far: lemon cake with mango passion fruit filling)." }
+  {
+    "id": "how-to-book",
+    "order": 1,
+    "status": "published",
+    "question": "How do I book a cake?",
+    "answer": "Choose your order type on the booking page, pick an available date from the calendar and pay your deposit online to hold it. You'll get a confirmation email straight away, and we'll follow up to finalise your design."
+  },
+  {
+    "id": "custom-designs",
+    "order": 2,
+    "status": "published",
+    "question": "Can you make a design I've seen elsewhere, or match my colours?",
+    "answer": "Yes. Every cake is made to order, so send your inspiration photos, colours and theme with your booking or enquiry and we'll design around them."
+  },
+  {
+    "id": "questions-first",
+    "order": 3,
+    "status": "published",
+    "question": "I have questions before booking. How do I reach you?",
+    "answer": "Use the enquiry form on the booking page or the contact page, or send a DM on Instagram."
+  },
+  {
+    "id": "lead-time",
+    "order": 10,
+    "status": "draft",
+    "question": "How far in advance should I order?",
+    "answer": "TO CONFIRM WITH CLIENT: lead times for cupcakes, celebration cakes and wedding cakes."
+  },
+  {
+    "id": "deposit",
+    "order": 11,
+    "status": "draft",
+    "question": "How much is the deposit, and is it refundable?",
+    "answer": "TO CONFIRM WITH CLIENT: deposit amount per order type and refund rules."
+  },
+  {
+    "id": "pickup-delivery",
+    "order": 12,
+    "status": "draft",
+    "question": "Do you deliver?",
+    "answer": "TO CONFIRM WITH CLIENT: pickup location/area and delivery options."
+  },
+  {
+    "id": "allergens",
+    "order": 13,
+    "status": "draft",
+    "question": "Do you offer allergy-friendly options?",
+    "answer": "TO CONFIRM WITH CLIENT: dietary options and allergen statement."
+  },
+  {
+    "id": "flavours",
+    "order": 14,
+    "status": "draft",
+    "question": "What flavours do you offer?",
+    "answer": "TO CONFIRM WITH CLIENT: flavour and filling menu (one confirmed so far: lemon cake with mango passion fruit filling)."
+  }
 ]

@@ -31,7 +31,9 @@ export async function getGallery(category?: GalleryCategory) {
   const items = await getCollection('gallery', (item) =>
     category ? item.data.category === category : true,
   );
-  return items.sort((a, b) => (b.data.postedOn?.getTime() ?? 0) - (a.data.postedOn?.getTime() ?? 0));
+  return items.sort(
+    (a, b) => (b.data.postedOn?.getTime() ?? 0) - (a.data.postedOn?.getTime() ?? 0),
+  );
 }
 
 export async function getFeaturedGallery(limit = 6) {

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "site",
+    "businessName": "Bloom Bitez",
+    "tagline": "Floral cupcakes and custom cakes",
+    "shortBio": "Hand-piped buttercream flowers, custom cakes and cupcakes for every celebration, made in Ottawa.",
+    "city": "Ottawa",
+    "region": "Ontario",
+    "country": "CA",
+    "instagram": { "handle": "@bloombitez", "url": "https://www.instagram.com/bloombitez/" }
+  }
+]

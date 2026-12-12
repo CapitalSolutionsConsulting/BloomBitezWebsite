@@ -29,34 +29,64 @@ export default defineConfig({
     responsiveStyles: true,
     layout: 'constrained',
   },
+  // Self-hosted variable fonts (SIL OFL), served by Astro's Fonts API with metric-matched fallbacks.
   fonts: [
     {
       name: 'Fraunces',
       cssVariable: '--font-fraunces',
-      provider: fontProviders.fontsource(),
-      weights: [400, 500, 600],
-      styles: ['normal', 'italic'],
-      subsets: ['latin'],
+      provider: fontProviders.local(),
       fallbacks: ['Georgia', 'serif'],
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/fonts/fraunces-latin-standard-normal.woff2'],
+            weight: '100 900',
+            style: 'normal',
+          },
+          {
+            src: ['./src/assets/fonts/fraunces-latin-standard-italic.woff2'],
+            weight: '100 900',
+            style: 'italic',
+          },
+        ],
+      },
     },
     {
       name: 'DM Sans',
       cssVariable: '--font-dm-sans',
-      provider: fontProviders.fontsource(),
-      weights: [400, 500, 600],
-      styles: ['normal'],
-      subsets: ['latin'],
+      provider: fontProviders.local(),
       fallbacks: ['system-ui', 'sans-serif'],
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/fonts/dm-sans-latin-wght-normal.woff2'],
+            weight: '100 1000',
+            style: 'normal',
+          },
+        ],
+      },
     },
   ],
   env: {
     schema: {
       PUBLIC_SITE_URL: envField.string({ context: 'client', access: 'public', optional: true }),
       PUBLIC_GA4_ID: envField.string({ context: 'client', access: 'public', optional: true }),
-      PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public', optional: true }),
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+      }),
       PUBLIC_BOOKING_URL: envField.string({ context: 'client', access: 'public', optional: true }),
-      PUBLIC_BOOKING_WIDGET_SRC: envField.string({ context: 'client', access: 'public', optional: true }),
-      TURNSTILE_SECRET_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      PUBLIC_BOOKING_WIDGET_SRC: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+      }),
+      TURNSTILE_SECRET_KEY: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
       RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       CONTACT_TO_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
       CONTACT_FROM_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),

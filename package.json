@@ -9,12 +9,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
-    "preview": "astro build && wrangler dev",
+    "preview": "astro build && astro preview",
     "check": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "cf-typegen": "wrangler types",
-    "deploy": "astro build && wrangler deploy"
+    "cf-typegen": "cf workers types",
+    "deploy": "astro build && cf deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
@@ -26,9 +26,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "cf": "^1.1.0",
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
-    "typescript": "^6.0.3",
-    "wrangler": "^4.173.1"
+    "typescript": "^6.0.3"
   }
 }

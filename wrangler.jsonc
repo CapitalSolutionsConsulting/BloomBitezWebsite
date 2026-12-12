@@ -1,0 +1,17 @@
+// Compatibility config for Cloudflare Workers Builds' default deploy command (`npx wrangler deploy`).
+// The source of truth is cloudflare.config.ts (read by @astrojs/cloudflare and the `cf` CLI).
+// Keep name, compatibility date and flags in sync with that file.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "bloombitezwebsite",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Build the site before deploying, so the default (empty) build command also works.
+  "build": { "command": "npm run build" },
+  "main": ".cloudflare/output/v1/workers/default/bundle/entry.mjs",
+  "assets": {
+    "directory": ".cloudflare/output/v1/workers/default/assets",
+    "binding": "ASSETS",
+  },
+  "observability": { "enabled": true },
+}

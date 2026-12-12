@@ -14,6 +14,8 @@ export default defineConfig({
   build: { format: 'file' },
   // Everything is prerendered except the form actions, which run on the Worker.
   output: 'static',
+  // No server sessions are used, so don't provision a Cloudflare KV namespace for them.
+  session: false,
   adapter: cloudflare({
     // Optimise images with Sharp at build time; no Cloudflare Images binding needed.
     imageService: 'compile',

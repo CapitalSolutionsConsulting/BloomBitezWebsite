@@ -1,0 +1,15 @@
+---
+/** Visible marker for copy the client still needs to supply. Never ship to production unfilled. */
+interface Props {
+  label?: string;
+}
+const { label = 'Awaiting client content' } = Astro.props;
+---
+
+<div
+  class="rounded-(--radius-field) border border-dashed border-berry/50 bg-blush/60 p-5 text-[0.95rem] text-muted"
+  role="note"
+>
+  <p class="eyebrow mb-1 !text-berry">{label}</p>
+  <slot />
+</div>

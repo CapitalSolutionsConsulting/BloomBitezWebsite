@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import BlossomMark from '../brand/BlossomMark.astro';
+
+type Variant = 'primary' | 'secondary' | 'text';
+type Props = (HTMLAttributes<'a'> & { href: string }) | (HTMLAttributes<'button'> & { href?: undefined });
+
+const { variant = 'primary', class: className = '', href, ...rest } = Astro.props as Props & {
+  variant?: Variant;
+};
+
+const base =
+  'group inline-flex items-center justify-center gap-2 font-sans font-medium transition-colors duration-300 ease-(--ease-bloom) disabled:opacity-60 disabled:cursor-not-allowed';
+const variants: Record<Variant, string> = {
+  primary:
+    'min-h-12 rounded-full bg-berry px-7 text-[0.95rem] text-white hover:bg-berry-deep active:bg-berry-deep',
+  secondary:
+    'min-h-12 rounded-full border-[1.5px] border-ink px-7 text-[0.95rem] text-ink hover:bg-ink hover:text-buttercream',
+  text: 'link-bloom min-h-11 text-ink',
+};
+const classes = [base, variants[variant], className].join(' ');
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class={classes} href={href} {...rest}>
+  {
+    variant === 'primary' && (
+      <BlossomMark
+        size={18}
+        class="transition-transform duration-500 ease-(--ease-bloom) group-hover:rotate-[15deg] [&_ellipse]:fill-blush"
+      />
+    )
+  }
+  <slot />
+  {variant === 'text' && <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>}
+</Tag>

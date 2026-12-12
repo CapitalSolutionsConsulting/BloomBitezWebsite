@@ -1,0 +1,141 @@
+---
+import Logo from '../brand/Logo.astro';
+import Button from '../ui/Button.astro';
+import { navigation, bookCta, isCurrent } from '../../lib/site';
+
+const path = Astro.url.pathname;
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 border-b border-transparent bg-buttercream/95 transition-[border-color,box-shadow] duration-300 data-[scrolled]:border-line"
+>
+  <div class="container-wide flex h-18 items-center justify-between gap-6 md:h-20">
+    <a href="/" class="-m-2 rounded p-2" aria-label="Bloom Bitez, home">
+      <Logo draw={path === '/'} />
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-8">
+        {
+          navigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(path, item.href) ? 'page' : undefined}
+                class="relative py-2 text-[0.95rem] text-ink transition-colors hover:text-berry aria-[current=page]:text-berry after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-blossom after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <Button href={bookCta.href} class="hidden sm:inline-flex !min-h-11 !px-5">{bookCta.label}</Button>
+      <button
+        type="button"
+        id="menu-toggle"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-blush lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="sr-only">Menu</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path class="menu-line-1" d="M3 8h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          <path class="menu-line-2" d="M3 16h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="fixed inset-x-0 top-18 bottom-0 hidden overflow-y-auto bg-buttercream md:top-20 lg:hidden"
+  >
+    <nav aria-label="Mobile" class="container-wide flex min-h-full flex-col justify-between pt-8 pb-10">
+      <ul class="space-y-1">
+        <li>
+          <a href="/" class="block py-3 font-display text-h2" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+        </li>
+        {
+          navigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(path, item.href) ? 'page' : undefined}
+                class="block py-3 font-display text-h2 aria-[current=page]:text-berry"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-10">
+        <Button href={bookCta.href} class="w-full">{bookCta.label}</Button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  if (toggle && menu) {
+    const focusables = () =>
+      Array.from(menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      document.documentElement.classList.toggle('overflow-hidden', open);
+      if (open) focusables()[0]?.focus();
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
+    document.addEventListener('keydown', (e) => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      if (e.key === 'Escape') {
+        setOpen(false);
+        toggle.focus();
+      }
+      if (e.key === 'Tab') {
+        const items = [toggle, ...focusables()];
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+      }
+    });
+
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => e.matches && setOpen(false));
+  }
+</script>
+
+<style>
+  #menu-toggle path {
+    transition: transform 0.3s var(--ease-bloom);
+    transform-origin: center;
+  }
+  #menu-toggle[aria-expanded='true'] .menu-line-1 {
+    transform: translateY(4px) rotate(45deg);
+  }
+  #menu-toggle[aria-expanded='true'] .menu-line-2 {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+</style>

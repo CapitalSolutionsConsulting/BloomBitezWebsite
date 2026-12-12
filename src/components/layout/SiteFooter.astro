@@ -1,0 +1,50 @@
+---
+import Logo from '../brand/Logo.astro';
+import { navigation, bookCta } from '../../lib/site';
+import { getSiteSettings } from '../../lib/content';
+
+const settings = await getSiteSettings();
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-buttercream">
+  <div class="container-wide grid gap-12 py-16 md:grid-cols-12 md:py-20">
+    <div class="md:col-span-5">
+      <Logo class="!text-buttercream" />
+      <p class="mt-5 max-w-sm text-buttercream/80">{settings.shortBio}</p>
+      <p class="mt-6 text-sm text-buttercream/70">{settings.city}, {settings.region}</p>
+    </div>
+
+    <nav aria-label="Footer" class="md:col-span-3">
+      <p class="eyebrow !text-blush">Explore</p>
+      <ul class="mt-4 space-y-2">
+        <li><a class="hover:text-blush" href={bookCta.href}>{bookCta.label}</a></li>
+        {navigation.map((item) => <li><a class="hover:text-blush" href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="md:col-span-4">
+      <p class="eyebrow !text-blush">Say hello</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a class="hover:text-blush" href={settings.instagram.url} rel="noopener" target="_blank">
+            Instagram {settings.instagram.handle}<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+        {settings.email && <li><a class="hover:text-blush" href={`mailto:${settings.email}`}>{settings.email}</a></li>}
+        {settings.phone && <li><a class="hover:text-blush" href={`tel:${settings.phone.replace(/\s/g, '')}`}>{settings.phone}</a></li>}
+        <li><a class="hover:text-blush" href="/contact">Send a message</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-buttercream/15">
+    <div class="container-wide flex flex-col gap-3 py-6 text-sm text-buttercream/70 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {settings.businessName}. All rights reserved.</p>
+      <ul class="flex gap-6">
+        <li><a class="hover:text-blush" href="/policies">Booking policy</a></li>
+        <li><a class="hover:text-blush" href="/privacy">Privacy</a></li>
+        <li><button type="button" class="hover:text-blush" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </div>
+  </div>
+</footer>

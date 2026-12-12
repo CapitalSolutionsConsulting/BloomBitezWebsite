@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import ContactForm from '../components/forms/ContactForm.astro';
+import { getSiteSettings } from '../lib/content';
+import { breadcrumbSchema } from '../lib/schema';
+const settings = await getSiteSettings();
+const site = Astro.site!;
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Questions about a cake or cupcake order? Contact Bloom Bitez in ${settings.city}.`}
+  jsonLd={breadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Contact', path: '/contact' },
+    ],
+    site,
+  )}
+>
+  <PageHeader
+    eyebrow="Contact"
+    title="Say hello"
+    intro="Questions about flavours, designs or dates? Send a message and we'll get back to you."
+  />
+  <section class="pb-24">
+    <div class="container-content grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <ContactForm />
+      </div>
+      <aside class="space-y-8 lg:col-span-4 lg:col-start-9" aria-label="Other ways to reach us">
+        <div>
+          <h2 class="eyebrow">Instagram</h2>
+          <a
+            class="link-bloom mt-2 inline-block text-lead"
+            href={settings.instagram.url}
+            target="_blank"
+            rel="noopener"
+          >
+            {settings.instagram.handle}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <p class="mt-1 text-muted">DMs are welcome for orders and questions.</p>
+        </div>
+        {settings.email && (
+          <div>
+            <h2 class="eyebrow">Email</h2>
+            <a class="link-bloom mt-2 inline-block text-lead" href={`mailto:${settings.email}`}>
+              {settings.email}
+            </a>
+          </div>
+        )}
+        <div>
+          <h2 class="eyebrow">Based in</h2>
+          <p class="mt-2 text-lead">
+            {settings.city}, {settings.region}
+          </p>
+          {settings.serviceArea && <p class="mt-1 text-muted">{settings.serviceArea}</p>}
+        </div>
+        <div>
+          <h2 class="eyebrow">Ready to order?</h2>
+          <a class="link-bloom mt-2 inline-block text-lead" href="/book">
+            Check dates and book
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

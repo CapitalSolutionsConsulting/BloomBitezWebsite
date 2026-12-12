@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import BlossomMark from '../components/brand/BlossomMark.astro';
+---
+
+<BaseLayout title="Page not found" description="This page could not be found." noindex>
+  <section class="container-text py-28 text-center md:py-40">
+    <BlossomMark size={48} draw class="mx-auto" />
+    <h1 class="mt-6 text-h1">This page has wilted</h1>
+    <p class="mt-4 text-lead text-muted">
+      The page you're looking for isn't here. Let's get you back to the good stuff.
+    </p>
+    <div class="mt-9 flex flex-wrap justify-center gap-4">
+      <Button href="/">Back to home</Button>
+      <Button href="/gallery" variant="secondary">
+        See the gallery
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

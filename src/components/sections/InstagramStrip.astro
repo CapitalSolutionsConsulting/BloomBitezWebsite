@@ -1,0 +1,37 @@
+---
+/** Locally stored, approved photos that link to the Instagram profile (no third-party embed). */
+import { getFeaturedGallery, getSiteSettings } from '../../lib/content';
+import BloomImage from '../media/BloomImage.astro';
+const [items, settings] = await Promise.all([getFeaturedGallery(6), getSiteSettings()]);
+---
+
+<section class="section pb-0" aria-labelledby="ig-title">
+  <div class="container-wide">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">Follow along</p>
+        <h2 id="ig-title" class="mt-3 text-h2">
+          Fresh from the studio
+        </h2>
+      </div>
+      <a class="link-bloom" href={settings.instagram.url} target="_blank" rel="noopener">
+        {settings.instagram.handle} on Instagram<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+  <ul class="mt-10 grid grid-cols-3 gap-1 md:grid-cols-6">
+    {items.map((item) => (
+      <li>
+        <BloomImage
+          src={item.data.image}
+          alt={item.data.alt}
+          aspect="1/1"
+          sizes="(min-width: 768px) 17vw, 33vw"
+          widths={[320, 480, 640]}
+          reveal="fade"
+          class="!rounded-none"
+        />
+      </li>
+    ))}
+  </ul>
+</section>

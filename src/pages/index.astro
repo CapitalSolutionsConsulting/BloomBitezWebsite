@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroReveal from '../components/sections/HeroReveal.astro';
+import CategoryCard from '../components/sections/CategoryCard.astro';
+import SplitFeature from '../components/sections/SplitFeature.astro';
+import BookingSteps from '../components/sections/BookingSteps.astro';
+import InstagramStrip from '../components/sections/InstagramStrip.astro';
+import BookCTA from '../components/sections/BookCTA.astro';
+import Button from '../components/ui/Button.astro';
+import TestimonialQuote from '../components/sections/TestimonialQuote.astro';
+import { getCreations, getSiteSettings, getTestimonials } from '../lib/content';
+import { organizationSchema, websiteSchema } from '../lib/schema';
+import hero from '../assets/placeholders/hero-peony-wedding.jpg';
+import piping from '../assets/placeholders/feature-piping-detail.jpg';
+
+const [creations, settings, testimonials] = await Promise.all([
+  getCreations(),
+  getSiteSettings(),
+  getTestimonials(),
+]);
+const site = Astro.site!;
+---
+
+<BaseLayout
+  title="Bloom Bitez"
+  description="Hand-piped buttercream flowers, custom cakes and floral cupcakes in Ottawa. Check available dates and book your celebration cake online."
+  jsonLd={[organizationSchema(settings, site), websiteSchema(settings, site)]}
+>
+  <HeroReveal
+    image={hero}
+    imageAlt="Three-tier ivory wedding cake dressed with fresh white peonies"
+    eyebrow={`${settings.city} cake studio`}
+  >
+    <Fragment slot="intro">
+      Floral cupcakes and custom cakes, every petal piped by hand, for birthdays, showers and
+      weddings.
+    </Fragment>
+  </HeroReveal>
+
+  <section class="section pt-8 md:pt-12" aria-labelledby="intro-title">
+    <div class="container-text text-center">
+      <p class="eyebrow" data-reveal>
+        Made by hand in {settings.city}
+      </p>
+      <h2 id="intro-title" class="mt-5 text-h2" data-reveal style="--reveal-delay:80ms">
+        Buttercream roses, tulips and dahlias, piped one petal at a time and made around your
+        celebration.
+      </h2>
+    </div>
+  </section>
+
+  <section class="section pt-0" aria-labelledby="creations-title">
+    <div class="container-wide">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="creations-title" class="text-h2">
+          What we make
+        </h2>
+        <Button href="/creations" variant="text">
+          All creations
+        </Button>
+      </div>
+      <div class="mt-10 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        {creations.map((c, i) => (
+          <CategoryCard
+            href={c.id === 'weddings' ? '/weddings' : `/creations#${c.id}`}
+            eyebrow={c.data.eyebrow}
+            title={c.data.title}
+            summary={c.data.summary}
+            image={c.data.cover}
+            hoverImage={c.data.hoverImage}
+            delay={i * 100}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SplitFeature
+    eyebrow="The craft"
+    title="Every flower is piped by hand"
+    image={{ src: piping, alt: 'Close-up of a buttercream rose being piped onto a cupcake' }}
+    tone="blush"
+    arch
+  >
+    <p>
+      Each cake starts with your occasion, your colours and the feeling you want on the day. The
+      flowers are then piped by hand in buttercream, so no two cakes are ever quite the same.
+    </p>
+    <Button slot="cta" href="/about" variant="text">
+      Our story
+    </Button>
+  </SplitFeature>
+
+  {testimonials.length > 0 && <TestimonialQuote />}
+
+  <BookingSteps tone="buttercream">
+    <Button href="/book">Check available dates</Button>
+  </BookingSteps>
+
+  <InstagramStrip />
+  <BookCTA />
+</BaseLayout>

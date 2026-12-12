@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import BookingSteps from '../components/sections/BookingSteps.astro';
+import BookingEmbed from '../components/booking/BookingEmbed.astro';
+import FaqAccordion from '../components/sections/FaqAccordion.astro';
+import EnquiryForm from '../components/forms/EnquiryForm.astro';
+import Placeholder from '../components/ui/Placeholder.astro';
+import { getPublishedFaqs } from '../lib/content';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+
+const faqs = await getPublishedFaqs();
+const site = Astro.site!;
+---
+
+<BaseLayout
+  title="Book your date"
+  description="Check Bloom Bitez availability, choose your date and secure your custom cake or cupcake order with a deposit online."
+  jsonLd={[
+    breadcrumbSchema(
+      [
+        { name: 'Home', path: '/' },
+        { name: 'Book', path: '/book' },
+      ],
+      site,
+    ),
+    ...(faqs.length ? [faqSchema(faqs.map((f) => f.data))] : []),
+  ]}
+>
+  <PageHeader
+    eyebrow="Book"
+    title="Choose your date"
+    intro="See real availability, pick the day of your celebration and pay a deposit to secure it."
+  />
+
+  <section class="pb-16" aria-label="Booking calendar">
+    <div class="container-content grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <BookingEmbed />
+      </div>
+      <aside class="space-y-4 lg:col-span-4" aria-label="Before you book">
+        <h2 class="text-h3">Good to know</h2>
+        <Placeholder label="Lead times and deposits to confirm">
+          How far ahead to book, the deposit for each order type, and pickup or delivery details
+          will be listed here.
+        </Placeholder>
+        <p class="text-muted">
+          Read our{' '}
+          <a class="link-bloom" href="/policies">
+            booking and cancellation policy
+          </a>{' '}
+          before paying a deposit.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <BookingSteps heading="How booking works" />
+
+  <section class="section" aria-labelledby="enquiry-title" id="enquire">
+    <div class="container-text">
+      <p class="eyebrow">Not ready to book?</p>
+      <h2 id="enquiry-title" class="mt-4 text-h2">
+        Send an enquiry first
+      </h2>
+      <p class="mt-4 text-lead text-muted">
+        Tell us about your celebration and we'll reply with ideas and availability.
+      </p>
+      <div class="mt-10">
+        <EnquiryForm />
+      </div>
+    </div>
+  </section>
+
+  <FaqAccordion />
+</BaseLayout>

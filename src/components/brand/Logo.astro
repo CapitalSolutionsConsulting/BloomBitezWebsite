@@ -1,0 +1,20 @@
+---
+/**
+ * PLACEHOLDER WORDMARK.
+ * Replace with the client's vector logo (SVG) once supplied: drop it in src/assets/brand/logo.svg
+ * and render it here. Until then this typeset stand-in keeps the layout honest.
+ */
+import BlossomMark from './BlossomMark.astro';
+interface Props {
+  class?: string;
+  draw?: boolean;
+}
+const { class: className = '', draw = false } = Astro.props;
+---
+
+<span class:list={['logo inline-flex items-center gap-2 whitespace-nowrap text-ink', className]}>
+  <BlossomMark size={26} draw={draw} />
+  <span class="font-display text-[1.6rem] leading-none italic tracking-tight">
+    Bloom <span class="not-italic">Bitez</span>
+  </span>
+</span>

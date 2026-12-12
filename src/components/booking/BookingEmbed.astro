@@ -1,0 +1,74 @@
+---
+/**
+ * Square Appointments booking (availability calendar + deposit).
+ * - PUBLIC_BOOKING_URL: the client's Square booking page (always works, opens Square's secure checkout)
+ * - PUBLIC_BOOKING_WIDGET_SRC: optional Square "booking widget" script; loaded only when the visitor asks
+ *   for it, so Square's JavaScript never slows down the rest of the site.
+ */
+import { PUBLIC_BOOKING_URL, PUBLIC_BOOKING_WIDGET_SRC } from 'astro:env/client';
+import Button from '../ui/Button.astro';
+import Placeholder from '../ui/Placeholder.astro';
+---
+
+<div class="rounded-(--radius-field) border border-line bg-white p-6 md:p-10" id="calendar">
+  {PUBLIC_BOOKING_URL || PUBLIC_BOOKING_WIDGET_SRC ? (
+    <div data-booking data-widget-src={PUBLIC_BOOKING_WIDGET_SRC ?? ''}>
+      <h2 class="text-h3">Check availability and pay your deposit</h2>
+      <p class="mt-3 max-w-xl text-muted">
+        Choose your order type, pick a date that's open on the calendar, and secure it with a
+        deposit. Payments are processed securely by Square; we never see your card details.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-4">
+        {PUBLIC_BOOKING_WIDGET_SRC && (
+          <Button type="button" data-booking-load>
+            Show the calendar
+          </Button>
+        )}
+        {PUBLIC_BOOKING_URL && (
+          <Button
+            href={PUBLIC_BOOKING_URL}
+            variant={PUBLIC_BOOKING_WIDGET_SRC ? 'text' : 'primary'}
+            rel="noopener"
+          >
+            {PUBLIC_BOOKING_WIDGET_SRC ? 'Open booking in a new page' : 'Open the booking calendar'}
+          </Button>
+        )}
+      </div>
+      <div class="mt-8 min-h-0" data-booking-target aria-live="polite" />
+    </div>
+  ) : (
+    <Placeholder label="Booking calendar: awaiting Square setup">
+      <p>
+        Once the client's Square Appointments account is set up, add <code>PUBLIC_BOOKING_URL</code>{' '}
+        (and optionally <code>PUBLIC_BOOKING_WIDGET_SRC</code>) to the environment and the live
+        calendar with deposit payment appears here.
+      </p>
+    </Placeholder>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-booking]').forEach((root) => {
+    const src = root.dataset.widgetSrc;
+    const button = root.querySelector<HTMLButtonElement>('[data-booking-load]');
+    const target = root.querySelector<HTMLElement>('[data-booking-target]');
+    if (!src || !button || !target) return;
+    button.addEventListener('click', () => {
+      button.disabled = true;
+      target.textContent = 'Loading the calendar…';
+      const script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.onload = () => {
+        target.firstChild?.nodeType === Node.TEXT_NODE && target.firstChild.remove();
+        button.hidden = true;
+      };
+      script.onerror = () => {
+        target.textContent =
+          'The calendar could not load. Please use the booking page link instead.';
+        button.disabled = false;
+      };
+      target.appendChild(script);
+    });
+  });
+</script>

@@ -1,0 +1,62 @@
+---
+/** Five-petal blossom from the Bloom Bitez logo — the site's single decorative motif. */
+interface Props {
+  class?: string;
+  size?: number;
+  draw?: boolean;
+  title?: string;
+}
+const { class: className = '', size = 28, draw = false, title } = Astro.props;
+const petals = [0, 72, 144, 216, 288];
+---
+
+<svg
+  class:list={['blossom', { 'blossom--draw': draw }, className]}
+  width={size}
+  height={size}
+  viewBox="0 0 40 40"
+  aria-hidden={title ? undefined : 'true'}
+  role={title ? 'img' : undefined}
+>
+  {title && <title>{title}</title>}
+  <g transform="translate(20 20)">
+    {petals.map((deg, i) => (
+      <ellipse
+        class="blossom__petal"
+        style={`--i:${i}`}
+        cx="0"
+        cy="-9"
+        rx="6.5"
+        ry="9"
+        transform={`rotate(${deg})`}
+        fill="var(--color-blossom)"
+      />
+    ))}
+    <circle cx="0" cy="0" r="3.4" fill="var(--color-berry)"></circle>
+  </g>
+</svg>
+
+<style>
+  .blossom {
+    display: inline-block;
+    flex: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .blossom--draw .blossom__petal {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: petal-open 0.9s var(--ease-bloom) both;
+      animation-delay: calc(var(--i) * 90ms + 200ms);
+    }
+  }
+  @keyframes petal-open {
+    from {
+      opacity: 0;
+      scale: 0.2;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+</style>

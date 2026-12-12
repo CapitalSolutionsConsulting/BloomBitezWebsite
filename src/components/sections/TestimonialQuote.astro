@@ -1,0 +1,18 @@
+---
+/** Renders only client-approved testimonials (see testimonials collection schema). */
+import { getTestimonials } from '../../lib/content';
+const items = await getTestimonials();
+const first = items[0];
+---
+
+{first && (
+  <section class="section" aria-label="What customers say">
+    <figure class="container-text text-center">
+      <blockquote class="font-display text-h2 italic">“{first.data.quote}”</blockquote>
+      <figcaption class="eyebrow mt-6">
+        {first.data.name}
+        {first.data.occasion && <span> · {first.data.occasion}</span>}
+      </figcaption>
+    </figure>
+  </section>
+)}

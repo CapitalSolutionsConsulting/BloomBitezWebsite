@@ -1,0 +1,119 @@
+[
+  {
+    "id": "peony-wedding-tiers",
+    "title": "Three-tier wedding cake with peonies",
+    "category": "weddings",
+    "image": "../../assets/placeholders/wedding-peony-tiers.jpg",
+    "alt": "Three-tier ivory wedding cake dressed with fresh white peonies",
+    "placeholder": true,
+    "featured": true,
+    "source": "https://www.instagram.com/bloombitez/p/DMFxqW4Atep/",
+    "postedOn": "2025-07-14"
+  },
+  {
+    "id": "intimate-wedding-pearls",
+    "title": "Intimate wedding cake",
+    "category": "weddings",
+    "image": "../../assets/placeholders/wedding-intimate-pearl.jpg",
+    "alt": "Single-tier ivory wedding cake with sugar pearls on a ring of baby's breath",
+    "placeholder": true,
+    "featured": true,
+    "source": "https://www.instagram.com/bloombitez/p/DNMUYb8xTFG/",
+    "postedOn": "2025-08-10"
+  },
+  {
+    "id": "lambeth-engagement",
+    "title": "Vintage engagement cake",
+    "category": "weddings",
+    "image": "../../assets/placeholders/engagement-lambeth.jpg",
+    "alt": "Ivory engagement cake with vintage Lambeth-style piped tiers",
+    "placeholder": true,
+    "featured": true,
+    "source": "https://www.instagram.com/bloombitez/p/DTjLG5IARh1/",
+    "postedOn": "2026-01-15"
+  },
+  {
+    "id": "pastel-floral-tiers",
+    "title": "Two-tier floral cake",
+    "category": "celebrations",
+    "image": "../../assets/placeholders/celebration-pastel-floral.jpg",
+    "alt": "Two-tier pastel cake covered in piped buttercream flowers",
+    "placeholder": true,
+    "featured": true,
+    "source": "https://www.instagram.com/bloombitez/p/DaeTL2Ux5HK/",
+    "postedOn": "2026-07-06"
+  },
+  {
+    "id": "butterfly-first-birthday",
+    "title": "Butterfly first-birthday cake",
+    "category": "celebrations",
+    "image": "../../assets/placeholders/birthday-butterfly-one.jpg",
+    "alt": "Two-tier white first-birthday cake with pink butterflies and a sparkling One topper",
+    "placeholder": true,
+    "featured": true,
+    "source": "https://www.instagram.com/bloombitez/p/DGdqjgmxyqp/",
+    "postedOn": "2025-02-24"
+  },
+  {
+    "id": "heart-roses-birthday",
+    "title": "Lemon and mango passion fruit birthday cake",
+    "category": "celebrations",
+    "image": "../../assets/placeholders/birthday-heart-roses.jpg",
+    "alt": "Heart-shaped pink birthday cake bordered with piped ivory roses and a gold Happy Birthday topper",
+    "placeholder": true,
+    "source": "https://www.instagram.com/bloombitez/reel/DL6DZjexuk9/",
+    "postedOn": "2025-07-09"
+  },
+  {
+    "id": "airplane-birthday",
+    "title": "Airplane birthday cake",
+    "category": "celebrations",
+    "image": "../../assets/placeholders/birthday-airplane.jpg",
+    "alt": "White birthday cake with colourful airplane toppers and a glitter Happy Birthday sign",
+    "placeholder": true,
+    "source": "https://www.instagram.com/bloombitez/p/DNegUzUxSI8/",
+    "postedOn": "2025-08-17"
+  },
+  {
+    "id": "character-birthday",
+    "title": "Themed birthday cake",
+    "category": "celebrations",
+    "image": "../../assets/placeholders/birthday-character-theme.jpg",
+    "alt": "White birthday cake with character toppers, paper fans and metallic spheres",
+    "placeholder": true,
+    "source": "https://www.instagram.com/bloombitez/p/DgTF7EMJWSN/",
+    "postedOn": "2026-11-28"
+  },
+  {
+    "id": "rose-cupcakes-board",
+    "title": "Rose cupcakes",
+    "category": "cupcakes",
+    "image": "../../assets/placeholders/cupcakes-rose-board.jpg",
+    "alt": "Cupcakes topped with piped buttercream roses in coral and pink on a marble board",
+    "placeholder": true,
+    "featured": true,
+    "source": "https://www.instagram.com/bloombitez/p/DItf-y5R4Nl/",
+    "postedOn": "2025-04-21"
+  },
+  {
+    "id": "tulip-rose-cupcakes",
+    "title": "Birthday cupcakes",
+    "category": "cupcakes",
+    "image": "../../assets/placeholders/cupcakes-tulip-rose.jpg",
+    "alt": "Birthday cupcakes piped with pink tulips and ivory roses",
+    "placeholder": true,
+    "source": "https://www.instagram.com/bloombitez/reel/DZI2pN5hkPA/",
+    "postedOn": "2026-06-03"
+  },
+  {
+    "id": "cupcake-box-dozen",
+    "title": "Floral cupcake box",
+    "category": "cupcakes",
+    "image": "../../assets/placeholders/cupcakes-box-dozen.jpg",
+    "alt": "Gift box of cupcakes with navy, pink and coral buttercream flowers",
+    "placeholder": true,
+    "featured": true,
+    "source": "https://www.instagram.com/bloombitez/p/DMiaYqJx-nU/",
+    "postedOn": "2025-07-25"
+  }
+]

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import BloomImage from '../components/media/BloomImage.astro';
+import Placeholder from '../components/ui/Placeholder.astro';
+import SplitFeature from '../components/sections/SplitFeature.astro';
+import BookCTA from '../components/sections/BookCTA.astro';
+import Button from '../components/ui/Button.astro';
+import { getPage, getSiteSettings } from '../lib/content';
+import { breadcrumbSchema } from '../lib/schema';
+import portrait from '../assets/placeholders/about-portrait.jpg';
+import cupcakes from '../assets/placeholders/cupcakes-rose-board.jpg';
+
+const [page, settings] = await Promise.all([getPage('about'), getSiteSettings()]);
+const { Content } = page;
+const site = Astro.site!;
+---
+
+<BaseLayout
+  title="About"
+  description={page.description}
+  jsonLd={breadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'About', path: '/about' },
+    ],
+    site,
+  )}
+>
+  <PageHeader eyebrow="About" title="Flowers you can eat, made by hand" />
+  <section class="pb-20">
+    <div class="container-content grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <BloomImage
+          src={portrait}
+          alt="Portrait of the Bloom Bitez cake artist"
+          sizes="(min-width: 768px) 38vw, 90vw"
+          class="[border-radius:999px_999px_2px_2px]"
+          priority
+          reveal={false}
+        />
+      </div>
+      <div class="prose-bloom text-lead text-muted md:col-span-6 md:col-start-7 md:self-center">
+        <Content />
+        {page.draft && (
+          <Placeholder label="Owner story to come">
+            The owner's name, how Bloom Bitez started and what makes her work special will go here
+            once supplied.
+          </Placeholder>
+        )}
+      </div>
+    </div>
+  </section>
+  <SplitFeature
+    eyebrow="Based in Ottawa"
+    title={`Made in ${settings.city}, ${settings.region}`}
+    image={{ src: cupcakes, alt: 'Cupcakes topped with piped buttercream roses on a marble board' }}
+    tone="blush"
+    reverse
+  >
+    <p>Follow along on Instagram for the latest cakes and cupcakes fresh from the studio.</p>
+    <Button slot="cta" href={settings.instagram.url} variant="text" target="_blank" rel="noopener">
+      {settings.instagram.handle}
+    </Button>
+  </SplitFeature>
+  <BookCTA />
+</BaseLayout>

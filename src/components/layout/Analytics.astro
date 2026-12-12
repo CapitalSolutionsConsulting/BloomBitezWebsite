@@ -7,59 +7,93 @@ import { PUBLIC_GA4_ID } from 'astro:env/client';
 const enabled = Boolean(PUBLIC_GA4_ID) && import.meta.env.PROD;
 ---
 
-{
-  enabled && (
-    <>
-      <div
-        id="consent-banner"
-        role="region"
-        aria-label="Cookie preferences"
-        class="fixed inset-x-3 bottom-3 z-50 hidden max-w-md rounded-2xl bg-ink p-5 text-buttercream shadow-(--shadow-soft) sm:left-6 sm:bottom-6"
-      >
-        <p class="text-[0.95rem]">
-          We use optional analytics cookies to understand how the site is used.{' '}
-          <a href="/privacy" class="underline underline-offset-2">Privacy policy</a>
-        </p>
-        <div class="mt-4 flex gap-3">
-          <button type="button" data-consent="granted" class="min-h-11 rounded-full bg-blush px-5 font-medium text-ink">
-            Accept
-          </button>
-          <button type="button" data-consent="denied" class="min-h-11 rounded-full border border-buttercream/50 px-5">
-            Decline
-          </button>
-        </div>
+{enabled && (
+  <>
+    <div
+      id="consent-banner"
+      role="region"
+      aria-label="Cookie preferences"
+      data-ga-id={PUBLIC_GA4_ID}
+      class="fixed inset-x-3 bottom-3 z-50 hidden max-w-md rounded-2xl bg-ink p-5 text-buttercream shadow-(--shadow-soft) sm:left-6 sm:bottom-6"
+    >
+      <p class="text-[0.95rem]">
+        We use optional analytics cookies to understand how the site is used.{' '}
+        <a href="/privacy" class="underline underline-offset-2">
+          Privacy policy
+        </a>
+      </p>
+      <div class="mt-4 flex gap-3">
+        <button
+          type="button"
+          data-consent="granted"
+          class="min-h-11 rounded-full bg-blush px-5 font-medium text-ink"
+        >
+          Accept
+        </button>
+        <button
+          type="button"
+          data-consent="denied"
+          class="min-h-11 rounded-full border border-buttercream/50 px-5"
+        >
+          Decline
+        </button>
       </div>
-      <script is:inline define:vars={{ id: PUBLIC_GA4_ID }}>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.gtag = gtag;
-        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
-        var KEY = 'bb-consent';
-        var banner = document.getElementById('consent-banner');
-        var loaded = false;
-        function load() {
-          if (loaded) return; loaded = true;
-          var s = document.createElement('script');
-          s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    </div>
+    <script>
+      type Gtag = (...args: unknown[]) => void;
+      const w = window as unknown as { dataLayer: unknown[]; gtag: Gtag };
+      const banner = document.getElementById('consent-banner');
+      const id = banner?.dataset.gaId;
+      if (banner && id) {
+        w.dataLayer = w.dataLayer || [];
+        // gtag must push the `arguments` object, not an array.
+        w.gtag = function () {
+          // eslint-disable-next-line prefer-rest-params
+          w.dataLayer.push(arguments);
+        };
+        w.gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+        });
+        const KEY = 'bb-consent';
+        let loaded = false;
+        const load = () => {
+          if (loaded) return;
+          loaded = true;
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
           document.head.appendChild(s);
-          gtag('js', new Date()); gtag('config', id);
-        }
-        function apply(choice) {
-          gtag('consent', 'update', { analytics_storage: choice });
+          w.gtag('js', new Date());
+          w.gtag('config', id);
+        };
+        const apply = (choice: string) => {
+          w.gtag('consent', 'update', { analytics_storage: choice });
           if (choice === 'granted') load();
-        }
-        var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-        if (saved) apply(saved); else banner.classList.remove('hidden');
-        banner.addEventListener('click', function (e) {
-          var btn = e.target.closest('[data-consent]'); if (!btn) return;
-          var choice = btn.getAttribute('data-consent');
-          try { localStorage.setItem(KEY, choice); } catch (e) {}
-          apply(choice); banner.classList.add('hidden');
+        };
+        let saved: string | null = null;
+        try {
+          saved = localStorage.getItem(KEY);
+        } catch {}
+        if (saved === 'granted' || saved === 'denied') apply(saved);
+        else banner.classList.remove('hidden');
+        banner.addEventListener('click', (e) => {
+          const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-consent]');
+          if (!btn) return;
+          const choice = btn.dataset.consent ?? 'denied';
+          try {
+            localStorage.setItem(KEY, choice);
+          } catch {}
+          apply(choice);
+          banner.classList.add('hidden');
         });
-        document.addEventListener('click', function (e) {
-          if (e.target.closest('[data-consent-open]')) banner.classList.remove('hidden');
+        document.addEventListener('click', (e) => {
+          if ((e.target as HTMLElement).closest('[data-consent-open]'))
+            banner.classList.remove('hidden');
         });
-      </script>
-    </>
-  )
-}
+      }
+    </script>
+  </>
+)}

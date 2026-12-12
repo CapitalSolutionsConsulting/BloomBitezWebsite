@@ -24,8 +24,12 @@ const {
 } = Astro.props as SeoProps;
 
 const siteName = 'Bloom Bitez';
-const fullTitle = title === siteName ? `${siteName} | Floral cupcakes & custom cakes in Ottawa` : `${title} | ${siteName}`;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+const fullTitle =
+  title === siteName
+    ? `${siteName} | Floral cupcakes & custom cakes in Ottawa`
+    : `${title} | ${siteName}`;
+const cleanPath = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(cleanPath, Astro.site);
 const og = await getImage({ src: image, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
 const ogUrl = new URL(og.src, Astro.site);
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -51,4 +55,6 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogUrl} />
 
-{ld.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />)}
+{ld.map((data) => (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
+))}

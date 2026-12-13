@@ -16,7 +16,7 @@ import reelLavender from '../assets/photos/video-lavender-rose-cake-detail.jpg';
 import TestimonialQuote from '../components/sections/TestimonialQuote.astro';
 import { getCreations, getSiteSettings, getTestimonials } from '../lib/content';
 import { organizationSchema, websiteSchema } from '../lib/schema';
-import hero from '../assets/photos/video-lavender-rose-cake.jpg';
+import hero from '../assets/photos/video-cake-piping.jpg';
 import piping from '../assets/photos/cupcakes-tulip-rose-detail.jpg';
 
 const [creations, settings, testimonials] = await Promise.all([
@@ -34,13 +34,13 @@ const site = Astro.site!;
 >
   <HeroReveal
     image={hero}
-    imageAlt="Ivory birthday cake ringed with piped lavender roses and gold butterflies"
+    imageAlt="Pink buttercream shells being piped around the base of a mint green cake"
     eyebrow={`${settings.city} cake studio`}
     video={{
-      webm: '/media/lavender-rose-cake.webm',
-      mp4: '/media/lavender-rose-cake.mp4',
-      webmSmall: '/media/lavender-rose-cake-720.webm',
-      mp4Small: '/media/lavender-rose-cake-720.mp4',
+      webm: '/media/cake-piping.webm',
+      mp4: '/media/cake-piping.mp4',
+      webmSmall: '/media/cake-piping-720.webm',
+      mp4Small: '/media/cake-piping-720.mp4',
     }}
   >
     <Fragment slot="intro">

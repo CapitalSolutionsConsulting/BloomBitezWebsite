@@ -1,0 +1,14 @@
+---
+/** Gold hairline flourish used under centred headings: hairline, small diamond, hairline. Decorative only. */
+interface Props {
+  class?: string;
+  style?: string;
+}
+const { class: className = '', style } = Astro.props;
+---
+
+<div class:list={['ornament', className]} style={style} aria-hidden="true">
+  <svg width="9" height="9" viewBox="0 0 10 10">
+    <path d="M5 0 10 5 5 10 0 5Z" fill="currentColor"></path>
+  </svg>
+</div>

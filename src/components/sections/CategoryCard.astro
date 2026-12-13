@@ -14,7 +14,7 @@ interface Props {
 const { href, eyebrow, title, summary, image, hoverImage, delay = 0 } = Astro.props;
 ---
 
-<article class="group relative" data-reveal style={`--reveal-delay:${delay}ms`}>
+<article class="group relative text-center" data-reveal style={`--reveal-delay:${delay}ms`}>
   <BloomImage
     src={image.src}
     alt={image.alt}
@@ -36,7 +36,7 @@ const { href, eyebrow, title, summary, image, hoverImage, delay = 0 } = Astro.pr
   </h3>
   <p class="mt-2 text-muted">{summary}</p>
   <span class="link-bloom mt-3 inline-block text-[0.95rem]" aria-hidden="true">
-    Explore →
+    Explore {title.toLowerCase()}
   </span>
 </article>
 

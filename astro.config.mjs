@@ -56,6 +56,21 @@ export default defineConfig({
       },
     },
     {
+      name: 'Cinzel',
+      cssVariable: '--font-cinzel',
+      provider: fontProviders.local(),
+      fallbacks: ['Trajan Pro', 'Georgia', 'serif'],
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/fonts/cinzel-latin-wght-normal.woff2'],
+            weight: '400 900',
+            style: 'normal',
+          },
+        ],
+      },
+    },
+    {
       name: 'DM Sans',
       cssVariable: '--font-dm-sans',
       provider: fontProviders.local(),

@@ -11,14 +11,14 @@ const {
 } = Astro.props;
 ---
 
-<section class="section bg-ink text-buttercream" aria-labelledby="cta-title">
+<section class="section bg-ink text-porcelain" aria-labelledby="cta-title">
   <div class="container-text text-center">
     <BlossomMark size={40} class="mx-auto" />
     <h2 id="cta-title" class="mt-6 text-h1" data-split>
       {title}
     </h2>
     <p
-      class="mx-auto mt-5 max-w-lg text-lead text-buttercream/80"
+      class="mx-auto mt-5 max-w-lg text-lead text-porcelain/80"
       data-reveal
       style="--reveal-delay:80ms"
     >
@@ -27,14 +27,14 @@ const {
     <div class="mt-9 flex flex-wrap justify-center gap-4" data-reveal style="--reveal-delay:160ms">
       <Button
         href="/book"
-        class="!bg-blush !text-ink hover:!bg-buttercream [&_ellipse]:!fill-blossom"
+        class="!bg-blush !text-ink hover:!bg-porcelain [&_ellipse]:!fill-blossom"
       >
         Book your date
       </Button>
       <Button
         href="/contact"
         variant="secondary"
-        class="!border-buttercream !text-buttercream hover:!bg-buttercream hover:!text-ink"
+        class="!border-porcelain !text-porcelain hover:!bg-porcelain hover:!text-ink"
       >
         Ask a question
       </Button>

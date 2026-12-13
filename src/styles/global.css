@@ -6,7 +6,9 @@
  * Blossom, sage and gold are decorative only — never use them for text.
  */
 @theme {
-  --color-buttercream: #fbf7f1;
+  /* Porcelain white base (was cream): lets the blush and gold read as the brand colours */
+  --color-porcelain: #fffcfd;
+  --color-gold-deep: #7a5c30; /* gold for small text: 4.9:1 on blush, 6:1 on porcelain */
   --color-blush: #f5e0e7;
   --color-blush-deep: #eccfd9;
   --color-ink: #1f1418;
@@ -21,17 +23,18 @@
   --color-error: #a3262a;
   --color-success: #3f6b47;
 
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-fraunces), Georgia, serif; /* logo, script-like accents */
+  --font-heading: var(--font-cinzel), 'Trajan Pro', Georgia, serif; /* engraved headings */
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
   /* Fluid type scale: 360px → 1440px viewports */
-  --text-display: clamp(2.75rem, 1.5rem + 5.6vw, 6rem);
+  --text-display: clamp(2.125rem, 1.5rem + 2.6vw, 3.625rem);
   --text-display--line-height: 1;
-  --text-h1: clamp(2.25rem, 1.4rem + 3.7vw, 4rem);
-  --text-h1--line-height: 1.05;
-  --text-h2: clamp(1.875rem, 1.35rem + 2.2vw, 3rem);
-  --text-h2--line-height: 1.1;
-  --text-h3: clamp(1.375rem, 1.25rem + 0.55vw, 1.75rem);
+  --text-h1: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+  --text-h1--line-height: 1.15;
+  --text-h2: clamp(1.625rem, 1.25rem + 1.6vw, 2.375rem);
+  --text-h2--line-height: 1.2;
+  --text-h3: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
   --text-h3--line-height: 1.25;
   --text-lead: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
   --text-lead--line-height: 1.6;
@@ -56,7 +59,7 @@
 
 @layer base {
   html {
-    background-color: var(--color-buttercream);
+    background-color: var(--color-porcelain);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -65,6 +68,7 @@
   }
 
   body {
+    font-weight: 350;
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     overflow-x: clip;
@@ -73,9 +77,9 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
+    font-family: var(--font-heading);
     font-weight: 400;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.02em;
     text-wrap: balance;
   }
 
@@ -130,19 +134,21 @@
   .section {
     padding-block: clamp(4rem, 2.5rem + 6vw, 9rem);
   }
+  /* Kicker above a heading: an italic serif aside in gold, echoing the script in the logo
+     (no tracked-out capitals; the Cinzel headings already carry the engraved feel). */
   .eyebrow {
-    font-family: var(--font-sans);
-    font-size: var(--text-eyebrow);
-    line-height: var(--text-eyebrow--line-height);
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-sage-text);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--color-gold-deep);
   }
   .link-bloom {
     text-decoration: underline;
-    text-decoration-color: var(--color-blossom);
-    text-decoration-thickness: 1.5px;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.3em;
     transition:
       text-decoration-color 0.3s var(--ease-bloom),
@@ -152,6 +158,35 @@
     color: var(--color-berry);
     text-decoration-color: var(--color-berry);
   }
+  /* Gold mat: a hairline gold frame set inside photos, like a framed print. */
+  .bloom-image::after {
+    content: '';
+    position: absolute;
+    inset: clamp(8px, 1.2vw, 14px);
+    border: 1px solid rgb(184 146 90 / 0.75);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .bloom-image--bare::after {
+    content: none;
+  }
+
+  /* Ornament under centred headings: hairline, small gold diamond, hairline. */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: var(--color-gold);
+  }
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    height: 1px;
+    width: clamp(2.5rem, 6vw, 4.5rem);
+    background: currentColor;
+  }
+
   .prose-bloom > * + * {
     margin-top: 1.1em;
   }
@@ -253,12 +288,10 @@
   }
 
   /* Press feedback on buttons and pill links */
-  a.rounded-full,
-  button.rounded-full {
+  .btn {
     transition-property: color, background-color, border-color, transform;
   }
-  a.rounded-full:active,
-  button.rounded-full:active {
+  .btn:active {
     transform: scale(0.97);
     transition-duration: 160ms;
   }

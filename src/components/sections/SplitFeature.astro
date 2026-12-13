@@ -8,9 +8,9 @@ interface Props {
   image: { src: ImageMetadata; alt: string };
   reverse?: boolean;
   arch?: boolean;
-  tone?: 'buttercream' | 'blush';
+  tone?: 'porcelain' | 'blush';
 }
-const { eyebrow, title, image, reverse = false, arch = false, tone = 'buttercream' } = Astro.props;
+const { eyebrow, title, image, reverse = false, arch = false, tone = 'porcelain' } = Astro.props;
 ---
 
 <section class:list={['section', tone === 'blush' ? 'bg-blush' : '']}>

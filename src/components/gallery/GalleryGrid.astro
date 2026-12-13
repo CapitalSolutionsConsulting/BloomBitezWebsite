@@ -46,6 +46,7 @@ const large = await Promise.all(
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw"
             widths={[360, 540, 720, 1080]}
             reveal="fade"
+            class="bloom-image--bare"
             imgClass="transition-transform duration-700 ease-(--ease-bloom) group-hover:scale-[1.03]"
           />
           <span class="mt-2 block text-sm text-muted">{item.data.title}</span>
@@ -61,7 +62,7 @@ const large = await Promise.all(
         alt=""
         data-lightbox-img
       />
-      <p class="text-buttercream" data-lightbox-caption></p>
+      <p class="text-porcelain" data-lightbox-caption></p>
     </div>
     <button type="button" class="lb-btn top-4 right-4" data-lightbox-close aria-label="Close">
       ✕
@@ -177,7 +178,7 @@ const large = await Promise.all(
   .chip[aria-pressed='true'] {
     background: var(--color-ink);
     border-color: var(--color-ink);
-    color: var(--color-buttercream);
+    color: var(--color-porcelain);
   }
   .lightbox {
     width: 100vw;
@@ -200,7 +201,7 @@ const large = await Promise.all(
     height: 3rem;
     border-radius: 999px;
     background: rgb(251 247 241 / 0.12);
-    color: var(--color-buttercream);
+    color: var(--color-porcelain);
     font-size: 1.25rem;
   }
   .lb-btn:hover {

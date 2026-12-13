@@ -16,12 +16,13 @@ const props = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fbf7f1" />
+    <meta name="theme-color" content="#fffcfd" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Font cssVariable="--font-fraunces" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-dm-sans" preload />
+    <Font cssVariable="--font-cinzel" preload />
     <script is:inline>
       document.documentElement.classList.add('js');
       // First page of the session shows the branded loader (see PageLoader.astro).
@@ -39,7 +40,7 @@ const props = Astro.props;
     <PageLoader />
     <a
       href="#main"
-      class="sr-only z-50 rounded-full bg-ink px-5 py-3 text-buttercream focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      class="sr-only z-50 rounded-full bg-ink px-5 py-3 text-porcelain focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
     >
       Skip to content
     </a>

@@ -7,6 +7,7 @@ import BookingSteps from '../components/sections/BookingSteps.astro';
 import InstagramStrip from '../components/sections/InstagramStrip.astro';
 import BookCTA from '../components/sections/BookCTA.astro';
 import Button from '../components/ui/Button.astro';
+import Ornament from '../components/brand/Ornament.astro';
 import Marquee from '../components/sections/Marquee.astro';
 import VideoReel from '../components/sections/VideoReel.astro';
 import reelCoral from '../assets/photos/video-coral-cupcakes.jpg';
@@ -62,22 +63,21 @@ const site = Astro.site!;
       <p class="eyebrow" data-reveal>
         Made by hand in {settings.city}
       </p>
-      <h2 id="intro-title" class="mt-5 text-h2" data-split>
+      <h2 id="intro-title" class="mt-5 font-display text-h2 tracking-normal italic" data-split>
         Buttercream roses, tulips and dahlias, piped one petal at a time and made around your
         celebration.
       </h2>
+      <Ornament class="mt-10" />
     </div>
   </section>
 
   <section class="section pt-0" aria-labelledby="creations-title">
     <div class="container-wide">
-      <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="text-center">
         <h2 id="creations-title" class="text-h2" data-split>
           What we make
         </h2>
-        <Button href="/creations" variant="text">
-          All creations
-        </Button>
+        <Ornament class="mt-5" />
       </div>
       <div class="mt-10 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {creations.map((c, i) => (
@@ -91,6 +91,11 @@ const site = Astro.site!;
             delay={i * 100}
           />
         ))}
+      </div>
+      <div class="mt-14 text-center">
+        <Button href="/creations" variant="secondary">
+          See all creations
+        </Button>
       </div>
     </div>
   </section>
@@ -140,7 +145,7 @@ const site = Astro.site!;
 
   {testimonials.length > 0 && <TestimonialQuote />}
 
-  <BookingSteps tone="buttercream">
+  <BookingSteps tone="porcelain">
     <Button href="/book">Check available dates</Button>
   </BookingSteps>
 

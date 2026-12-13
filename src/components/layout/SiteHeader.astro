@@ -8,7 +8,7 @@ const path = Astro.url.pathname;
 
 <header
   id="site-header"
-  class="sticky top-0 z-40 border-b border-transparent bg-buttercream/95 transition-[border-color,box-shadow] duration-300 data-[scrolled]:border-line"
+  class="sticky top-0 z-40 border-b border-transparent bg-porcelain/95 transition-[border-color,box-shadow] duration-300 data-[scrolled]:border-line"
 >
   <div class="container-wide flex h-18 items-center justify-between gap-6 md:h-20">
     <a href="/" class="-m-2 rounded p-2" aria-label="Bloom Bitez, home">
@@ -67,7 +67,7 @@ const path = Astro.url.pathname;
 
   <div
     id="mobile-menu"
-    class="fixed inset-x-0 top-18 bottom-0 hidden overflow-y-auto bg-buttercream md:top-20 lg:hidden"
+    class="fixed inset-x-0 top-18 bottom-0 hidden overflow-y-auto bg-porcelain md:top-20 lg:hidden"
   >
     <nav
       aria-label="Mobile"
@@ -77,7 +77,7 @@ const path = Astro.url.pathname;
         <li>
           <a
             href="/"
-            class="block py-3 font-display text-h2"
+            class="block py-3 font-heading text-h2"
             aria-current={path === '/' ? 'page' : undefined}
           >
             Home
@@ -88,7 +88,7 @@ const path = Astro.url.pathname;
             <a
               href={item.href}
               aria-current={isCurrent(path, item.href) ? 'page' : undefined}
-              class="block py-3 font-display text-h2 aria-[current=page]:text-berry"
+              class="block py-3 font-heading text-h2 aria-[current=page]:text-berry"
             >
               {item.label}
             </a>

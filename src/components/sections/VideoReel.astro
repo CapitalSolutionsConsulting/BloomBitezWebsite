@@ -1,4 +1,5 @@
 ---
+import Ornament from '../brand/Ornament.astro';
 /**
  * "From the studio" reel: short, silent clips of finished pieces.
  * Clips play only while on screen and pause when scrolled away (saves battery and data).
@@ -25,15 +26,16 @@ const posters = await Promise.all(
 );
 ---
 
-<section class="section bg-ink text-buttercream" aria-labelledby="reel-title">
-  <div class="container-wide">
-    <div class="max-w-2xl">
-      <p class="eyebrow !text-blush" data-reveal>
+<section class="section bg-ink text-porcelain" aria-labelledby="reel-title">
+  <div class="container-content">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow !text-gold" data-reveal>
         {eyebrow}
       </p>
       <h2 id="reel-title" class="mt-4 text-h2" data-split>
         {title}
       </h2>
+      <Ornament class="mt-6" />
     </div>
     <ul
       class="reel -mx-[clamp(1.25rem,4vw,2.5rem)] mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1.25rem,4vw,2.5rem)] pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:px-0"
@@ -46,7 +48,7 @@ const posters = await Promise.all(
           style={`--reveal-delay:${[0, 70, 130][i] ?? 0}ms`}
         >
           <figure>
-            <div class="reel__frame relative aspect-[9/16] overflow-hidden rounded-(--radius-image) bg-berry-deep">
+            <div class="reel__frame bloom-image relative aspect-[9/16] overflow-hidden rounded-(--radius-image) bg-berry-deep">
               <video
                 class="reel__video h-full w-full object-cover"
                 muted

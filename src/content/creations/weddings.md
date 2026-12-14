@@ -3,7 +3,7 @@ title: Wedding & engagement cakes
 eyebrow: Weddings
 summary: Tiered ivory cakes finished with fresh blooms, pearls or delicate vintage piping, designed around your day.
 order: 1
-galleryCategory: weddings
+galleryCategory: wedding
 bookingLabel: Book a wedding consultation
 cover:
   src: ../../assets/photos/cake-vintage-lambeth-tiers.jpg

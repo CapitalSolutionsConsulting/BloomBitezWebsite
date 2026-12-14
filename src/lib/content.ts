@@ -4,12 +4,12 @@
  */
 import { getCollection, getEntry, render } from 'astro:content';
 
-export type GalleryCategory = 'weddings' | 'celebrations' | 'cupcakes';
+export type GalleryCategory = 'wedding' | 'birthday' | 'holiday';
 
 export const galleryCategoryLabels: Record<GalleryCategory, string> = {
-  weddings: 'Weddings',
-  celebrations: 'Celebrations',
-  cupcakes: 'Cupcakes',
+  wedding: 'Wedding',
+  birthday: 'Birthday',
+  holiday: 'Holiday',
 };
 
 export async function getSiteSettings() {
@@ -31,11 +31,28 @@ export async function getGallery(category?: GalleryCategory) {
   const items = await getCollection('gallery', (item) =>
     category ? item.data.category === category : true,
   );
+  assertUniqueDesigns(items);
   return items.sort(
     (a, b) =>
       a.data.order - b.data.order ||
       (b.data.postedOn?.getTime() ?? 0) - (a.data.postedOn?.getTime() ?? 0),
   );
+}
+
+/** Fails the build if a design number is reused for more than one photo or one video. */
+function assertUniqueDesigns(
+  items: { id: string; data: { design: number; video?: string | undefined } }[],
+) {
+  const seen = new Map<string, string>();
+  for (const item of items) {
+    const key = `${item.data.design}:${item.data.video ? 'video' : 'photo'}`;
+    const prev = seen.get(key);
+    if (prev)
+      throw new Error(
+        `Gallery design ${item.data.design} has two ${item.data.video ? 'videos' : 'photos'}: ${prev}, ${item.id}`,
+      );
+    seen.set(key, item.id);
+  }
 }
 
 export async function getFeaturedGallery(limit = 6) {

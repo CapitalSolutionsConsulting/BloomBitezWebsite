@@ -37,7 +37,7 @@ const creations = defineCollection({
       startingPrice: z.string().optional(),
       /** Square service this category books, shown on the CTA. */
       bookingLabel: z.string().default('Check dates and book'),
-      galleryCategory: z.enum(['weddings', 'celebrations', 'cupcakes']),
+      galleryCategory: z.enum(['wedding', 'birthday', 'holiday']),
     }),
 });
 
@@ -46,8 +46,10 @@ const gallery = defineCollection({
   schema: ({ image }) =>
     z.object({
       id: z.string(),
+      /** Public design number (10+). A design may have one photo and one video, never more. */
+      design: z.number().int().min(10),
       title: z.string(),
-      category: z.enum(['weddings', 'celebrations', 'cupcakes']),
+      category: z.enum(['wedding', 'birthday', 'holiday']),
       image: image(),
       alt: z.string().min(1),
       placeholder: z.boolean().default(false),

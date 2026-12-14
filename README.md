@@ -110,6 +110,18 @@ See `.env.example`. Public values (`PUBLIC_*`) are read at build time. Secrets a
 | `CONTACT_TO_EMAIL`          | secret | The client's Zoho Mail inbox                                                             |
 | `CONTACT_FROM_EMAIL`        | secret | For example `Bloom Bitez Website <hello@yourdomain.com>`, on a domain verified in Resend |
 
+Video consultation variables:
+
+| Variable                       | Where  | Purpose                                                          |
+| ------------------------------ | ------ | ---------------------------------------------------------------- |
+| `SQUARE_ACCESS_TOKEN`          | secret | Square production access token, read by the consultation webhook |
+| `SQUARE_WEBHOOK_SIGNATURE_KEY` | secret | Signature key of the Square webhook subscription                 |
+| `SQUARE_WEBHOOK_URL`           | secret | The webhook URL exactly as registered in Square                  |
+| `GOOGLE_CLIENT_ID`             | secret | Google OAuth client for the owner's calendar                     |
+| `GOOGLE_CLIENT_SECRET`         | secret | Google OAuth client secret                                       |
+| `GOOGLE_REFRESH_TOKEN`         | secret | Owner's refresh token, scope `calendar.events.owned`             |
+| `GOOGLE_CALENDAR_ID`           | secret | Optional. Calendar for consultations, defaults to `primary`      |
+
 For local testing, Cloudflare publishes Turnstile [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) (site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`).
 
 ## Service setup
@@ -121,6 +133,25 @@ For local testing, Cloudflare publishes Turnstile [test keys](https://developers
 3. Decide whether bookings confirm instantly or need her approval.
 4. Copy the **booking site URL** into `PUBLIC_BOOKING_URL`. Optionally copy the booking widget script URL into `PUBLIC_BOOKING_WIDGET_SRC`, which loads only when a visitor clicks "Show the calendar". If the widget uses domains other than `app.squareup.com` / `*.squarecdn.com`, add them to `security.csp` in `astro.config.mjs`.
 5. Online card fee in Canada: 2.8% + 30¢ per payment. Automatic no-show fees require Square's paid Plus plan.
+
+### Video consultations (free Google Meet links)
+
+When someone books a service with "consultation" in its name, Square calls `/api/square/webhook`. The Worker checks Square's signature, creates a Google Calendar event on the owner's calendar with its own Google Meet link, and Google emails the invitation to the customer. A reschedule moves the same event, so the link stays the same, and a cancellation removes it. Nothing here costs money: Square webhooks, the Google Calendar API and the Worker are all free at this volume.
+
+Square side:
+
+1. Sign in at [developer.squareup.com](https://developer.squareup.com) with the Square account and create an application.
+2. In **Production > Credentials**, copy the access token into `SQUARE_ACCESS_TOKEN`.
+3. In **Production > Webhooks > Subscriptions**, add a subscription with the URL `https://<site>/api/square/webhook` and the events `booking.created` and `booking.updated`. Copy its signature key into `SQUARE_WEBHOOK_SIGNATURE_KEY`, and the URL, character for character, into `SQUARE_WEBHOOK_URL`.
+
+Google side (signed in as the owner):
+
+1. In [Google Cloud Console](https://console.cloud.google.com), create a project and enable the **Google Calendar API**.
+2. Under **Google Auth Platform**, set the app up as External, add the owner as a test user, then **publish the app to production**. Refresh tokens of apps left in testing expire after 7 days. The owner will see an "unverified app" warning when granting access, which is expected for a private app.
+3. Create an OAuth client of type **Web application** with the redirect URI `https://developers.google.com/oauthplayground`. Copy the ID and secret into `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+4. In the [OAuth Playground](https://developers.google.com/oauthplayground), open the settings, tick "Use your own OAuth credentials", and enter the client ID and secret. Authorise the scope `https://www.googleapis.com/auth/calendar.events.owned`, exchange the code, and copy the refresh token into `GOOGLE_REFRESH_TOKEN`.
+
+Store all seven values as Worker secrets in Cloudflare (**Workers > bloombitezwebsite > Settings > Variables and Secrets**, type Secret). Until they are set, the endpoint answers 503 and nothing else on the site changes.
 
 ### Resend and Zoho Mail
 

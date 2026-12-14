@@ -20,6 +20,13 @@ export default defineConfig({
       RESEND_API_KEY: bindings.secret(),
       CONTACT_TO_EMAIL: bindings.secret(),
       CONTACT_FROM_EMAIL: bindings.secret(),
+      SQUARE_ACCESS_TOKEN: bindings.secret(),
+      SQUARE_WEBHOOK_SIGNATURE_KEY: bindings.secret(),
+      SQUARE_WEBHOOK_URL: bindings.secret(),
+      GOOGLE_CLIENT_ID: bindings.secret(),
+      GOOGLE_CLIENT_SECRET: bindings.secret(),
+      GOOGLE_REFRESH_TOKEN: bindings.secret(),
+      GOOGLE_CALENDAR_ID: bindings.secret(),
     },
   },
 });

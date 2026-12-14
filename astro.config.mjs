@@ -109,6 +109,26 @@ export default defineConfig({
       RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       CONTACT_TO_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
       CONTACT_FROM_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Video consultations: Square booking webhook -> Google Calendar event with a Meet link.
+      SQUARE_ACCESS_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
+      SQUARE_WEBHOOK_SIGNATURE_KEY: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      SQUARE_WEBHOOK_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      GOOGLE_CLIENT_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
+      GOOGLE_CLIENT_SECRET: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      GOOGLE_REFRESH_TOKEN: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      GOOGLE_CALENDAR_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
     validateSecrets: false,
   },

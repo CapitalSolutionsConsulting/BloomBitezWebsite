@@ -3,7 +3,7 @@ title: Celebration cakes
 eyebrow: Birthdays & milestones
 summary: Birthdays, first birthdays, showers and engagements, from soft florals to playful themes.
 order: 2
-galleryCategory: celebrations
+galleryCategory: birthday
 cover:
   src: ../../assets/photos/cake-lilac-butterflies-gold.jpg
   alt: Lilac cake with a gold edge, white and gold butterflies and a Happy Birthday hoop topper

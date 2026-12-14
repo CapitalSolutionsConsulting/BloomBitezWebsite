@@ -116,6 +116,7 @@ export const server = {
         .optional()
         .or(z.literal('')),
       servings: z.string().trim().max(60).optional(),
+      design: z.string().trim().max(60).optional(),
     }),
     handler: async (input, context) => {
       if (!(await guard(input, context.request))) return { ok: true };
@@ -129,6 +130,7 @@ export const server = {
           { label: 'Order type', value: orderTypeLabels[input.orderType] },
           { label: 'Event date', value: input.eventDate || undefined },
           { label: 'Servings / quantity', value: input.servings },
+          { label: 'Gallery design number(s)', value: input.design || undefined },
           { label: 'Details', value: input.message },
         ],
       );

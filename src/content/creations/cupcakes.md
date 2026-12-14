@@ -3,7 +3,7 @@ title: Floral cupcakes
 eyebrow: Cupcakes
 summary: Roses, tulips and dahlias piped in buttercream, boxed and ready to gift or to set the table.
 order: 3
-galleryCategory: cupcakes
+galleryCategory: holiday
 cover:
   src: ../../assets/photos/cupcakes-spring-tulips-mums.jpg
   alt: Overhead spread of cupcakes piped with pink tulips, yellow mums, roses and lavender blooms

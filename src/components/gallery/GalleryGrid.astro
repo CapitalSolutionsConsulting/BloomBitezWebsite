@@ -38,12 +38,12 @@ const posters = await Promise.all(
   </div>
   <p class="sr-only" aria-live="polite" data-gallery-status></p>
 
-  <ul class="mt-10 columns-2 gap-3 md:columns-3 md:gap-5 xl:columns-4">
+  <ul class="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 md:gap-y-8 xl:grid-cols-4">
     {items.map((item, i) => (
-      <li class="mb-3 break-inside-avoid md:mb-5" data-category={item.data.category}>
+      <li data-category={item.data.category}>
         {item.data.video ? (
           <figure>
-            <div class="bloom-image bloom-image--bare relative aspect-[9/16] overflow-hidden rounded-(--radius-image) bg-blush">
+            <div class="bloom-image bloom-image--bare relative aspect-[4/5] overflow-hidden rounded-(--radius-image) bg-blush">
               <video
                 class="h-full w-full object-cover"
                 muted
@@ -51,14 +51,17 @@ const posters = await Promise.all(
                 playsinline
                 preload="none"
                 poster={posters[i]?.src}
-                aria-label={item.data.alt}
+                aria-label={`Design ${item.data.design}: ${item.data.alt}`}
                 data-reel
               >
                 <source src={`/media/${item.data.video}.webm`} type="video/webm" />
                 <source src={`/media/${item.data.video}.mp4`} type="video/mp4" />
               </video>
             </div>
-            <figcaption class="mt-2 block text-sm text-muted">{item.data.title}</figcaption>
+            <figcaption class="mt-2 flex items-baseline gap-2 text-sm text-muted">
+              <span class="design-no">No. {item.data.design}</span>
+              <span>{item.data.title}</span>
+            </figcaption>
           </figure>
         ) : (
           <button
@@ -66,8 +69,8 @@ const posters = await Promise.all(
             class="group block w-full text-left"
             data-lightbox-src={large[i]?.src}
             data-lightbox-alt={item.data.alt}
-            data-lightbox-title={item.data.title}
-            aria-label={`View larger: ${item.data.title}`}
+            data-lightbox-title={`No. ${item.data.design}: ${item.data.title}`}
+            aria-label={`View larger: design ${item.data.design}, ${item.data.title}`}
           >
             <BloomImage
               src={item.data.image}
@@ -78,7 +81,10 @@ const posters = await Promise.all(
               class="bloom-image--bare"
               imgClass="transition-transform duration-700 ease-(--ease-bloom) group-hover:scale-[1.03]"
             />
-            <span class="mt-2 block text-sm text-muted">{item.data.title}</span>
+            <span class="mt-2 flex items-baseline gap-2 text-sm text-muted">
+              <span class="design-no">No. {item.data.design}</span>
+              <span>{item.data.title}</span>
+            </span>
           </button>
         )}
       </li>
@@ -197,6 +203,13 @@ const posters = await Promise.all(
 </script>
 
 <style>
+  .design-no {
+    flex: none;
+    font-family: var(--font-heading);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    color: var(--color-gold-deep);
+  }
   .chip {
     min-height: 2.75rem;
     padding: 0 1.25rem;

@@ -7,7 +7,6 @@
  */
 import { PUBLIC_BOOKING_URL, PUBLIC_BOOKING_WIDGET_SRC } from 'astro:env/client';
 import Button from '../ui/Button.astro';
-import Placeholder from '../ui/Placeholder.astro';
 ---
 
 <div class="rounded-(--radius-field) border border-line bg-white p-6 md:p-10" id="calendar">
@@ -37,13 +36,16 @@ import Placeholder from '../ui/Placeholder.astro';
       <div class="mt-8 min-h-0" data-booking-target aria-live="polite" />
     </div>
   ) : (
-    <Placeholder label="Booking calendar: awaiting Square setup">
-      <p>
-        Once the client's Square Appointments account is set up, add <code>PUBLIC_BOOKING_URL</code>{' '}
-        (and optionally <code>PUBLIC_BOOKING_WIDGET_SRC</code>) to the environment and the live
-        calendar with deposit payment appears here.
+    <div class="border border-gold/50 bg-blush/60 p-6 text-center sm:p-8">
+      <p class="eyebrow">Online booking opens soon</p>
+      <p class="mx-auto mt-3 max-w-md text-muted">
+        Until the calendar is live, send an enquiry with your date and any gallery design number,
+        and we will confirm availability and your deposit by email.
       </p>
-    </Placeholder>
+      <div class="mt-6">
+        <Button href="#enquire">Send an enquiry</Button>
+      </div>
+    </div>
   )}
 </div>
 

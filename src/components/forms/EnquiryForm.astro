@@ -33,13 +33,19 @@ const today = new Date().toISOString().slice(0, 10);
       hint="For example: 30 guests, or 2 dozen cupcakes"
       maxlength={60}
     />
+    <Field
+      name="design"
+      label="Design number from the gallery"
+      hint="Optional. For example: No. 23, or 23 and 41"
+      maxlength={60}
+    />
   </div>
   <Field
     name="message"
     label="Tell us about your celebration"
     type="textarea"
     required
-    hint="Theme, colours, flavours you love, and links to inspiration photos."
+    hint="Theme, colours, flavours you love, any changes to a gallery design, and links to inspiration photos."
     maxlength={4000}
   />
 </FormShell>

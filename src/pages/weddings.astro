@@ -13,7 +13,7 @@ import { breadcrumbSchema } from '../lib/schema';
 import hero from '../assets/photos/cake-vintage-lambeth-tiers.jpg';
 import lambeth from '../assets/photos/cake-vintage-lambeth-ivory.jpg';
 
-const [weddingItems, settings] = await Promise.all([getGallery('weddings'), getSiteSettings()]);
+const [weddingItems, settings] = await Promise.all([getGallery('wedding'), getSiteSettings()]);
 const weddings = weddingItems.filter((w) => !w.data.video);
 const site = Astro.site!;
 const steps = [
@@ -139,7 +139,7 @@ const steps = [
         <h2 id="wedding-gallery" class="text-h2" data-split>
           Recent wedding cakes
         </h2>
-        <Button href="/gallery?category=weddings" variant="text">
+        <Button href="/gallery?category=wedding" variant="text">
           View the full gallery
         </Button>
       </div>

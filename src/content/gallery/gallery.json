@@ -1,11 +1,82 @@
 [
   {
+    "id": "wedding-three-tier-peonies",
+    "title": "Three-tier wedding cake with peonies",
+    "category": "weddings",
+    "image": "../../assets/photos/cake-wedding-three-tier-peonies.jpg",
+    "alt": "Three-tier ivory wedding cake with sugar pearls and white peonies on a glass stand ringed with flowers",
+    "featured": true,
+    "order": 1
+  },
+  {
+    "id": "wedding-lace-dusty-roses",
+    "title": "Lace cake with dusty roses",
+    "category": "weddings",
+    "image": "../../assets/photos/cake-wedding-lace-dusty-roses.jpg",
+    "alt": "Ivory cake with a lace pattern, dusty pink and peach roses and gold sprigs on a glass stand",
+    "featured": true,
+    "order": 2
+  },
+  {
+    "id": "bridal-shower-cupcakes-video",
+    "title": "Bridal shower cupcakes",
+    "category": "weddings",
+    "image": "../../assets/photos/video-bridal-shower-cupcakes.jpg",
+    "alt": "Boxes of lilac and gold cupcakes with butterflies and Team Bride and Love toppers",
+    "video": "bridal-shower-cupcakes",
+    "order": 3
+  },
+  {
+    "id": "bridal-pearls-cupcakes",
+    "title": "Pearl cake with rose cupcakes",
+    "category": "weddings",
+    "image": "../../assets/photos/cake-bridal-pearls-cupcakes.jpg",
+    "alt": "Ivory cake with sugar pearls and pink roses above a box of rose and tulip cupcakes",
+    "order": 4
+  },
+  {
+    "id": "wedding-textured-roses",
+    "title": "Two-tier textured cake with roses",
+    "category": "weddings",
+    "image": "../../assets/photos/cake-wedding-textured-roses.jpg",
+    "alt": "Two-tier ivory cake with a palette-knife finish, gold leaf and cascading ivory and blush roses",
+    "featured": true,
+    "order": 5
+  },
+  {
+    "id": "bridal-favours-table",
+    "title": "Cake and boxed cupcake favours",
+    "category": "weddings",
+    "image": "../../assets/photos/dessert-table-bridal-favours.jpg",
+    "alt": "Ivory floral cake beside ribboned boxes of rose cupcakes ready as favours",
+    "order": 6
+  },
+  {
+    "id": "wedding-tall-textured-video",
+    "title": "Tall textured cake",
+    "category": "weddings",
+    "image": "../../assets/photos/video-wedding-tall-textured-cake.jpg",
+    "alt": "Tall ivory textured cake with a cascade of blush and ivory roses and gold leaf",
+    "video": "wedding-tall-textured-cake",
+    "order": 7
+  },
+  {
     "id": "vintage-lambeth-tiers",
     "title": "Vintage Lambeth tiered cake",
     "category": "weddings",
     "image": "../../assets/photos/cake-vintage-lambeth-tiers.jpg",
     "alt": "Tall ivory cake in three tiers with vintage Lambeth-style piped swags and ruffles",
-    "featured": true
+    "featured": true,
+    "order": 8
+  },
+  {
+    "id": "wedding-lace-roses-video",
+    "title": "Lace and dusty roses",
+    "category": "weddings",
+    "image": "../../assets/photos/video-wedding-lace-roses-cake.jpg",
+    "alt": "Slow turn around an ivory lace-textured cake with dusty pink roses and gold leaves",
+    "video": "wedding-lace-roses-cake",
+    "order": 9
   },
   {
     "id": "vintage-lambeth-ivory",
@@ -13,7 +84,8 @@
     "category": "weddings",
     "image": "../../assets/photos/cake-vintage-lambeth-ivory.jpg",
     "alt": "Ivory tiered cake covered in layered vintage Lambeth piping",
-    "featured": false
+    "featured": false,
+    "order": 10
   },
   {
     "id": "rose-crown-drip",
@@ -21,7 +93,8 @@
     "category": "weddings",
     "image": "../../assets/photos/cake-rose-crown-drip.jpg",
     "alt": "White drip cake crowned with a ring of piped pink and ivory buttercream roses",
-    "featured": true
+    "featured": true,
+    "order": 11
   },
   {
     "id": "dessert-table-roses",
@@ -29,7 +102,35 @@
     "category": "weddings",
     "image": "../../assets/photos/dessert-table-roses.jpg",
     "alt": "Ivory cake and rose-topped cupcakes on a gold tiered stand",
-    "featured": false
+    "featured": false,
+    "order": 12
+  },
+  {
+    "id": "wedding-textured-video",
+    "title": "Textured tiers with roses",
+    "category": "weddings",
+    "image": "../../assets/photos/video-wedding-textured-cake.jpg",
+    "alt": "Slow turn around a two-tier ivory textured cake with gold leaf and ivory roses",
+    "video": "wedding-textured-cake",
+    "order": 13
+  },
+  {
+    "id": "cupcakes-dahlias-roses-spread",
+    "title": "Dahlias, roses and tulips",
+    "category": "cupcakes",
+    "image": "../../assets/photos/cupcakes-dahlias-roses-spread.jpg",
+    "alt": "Overhead spread of cupcakes piped as pink dahlias, raspberry roses and ivory tulips",
+    "featured": true,
+    "order": 14
+  },
+  {
+    "id": "butterfly-cupcakes-video",
+    "title": "Blue and yellow blooms",
+    "category": "cupcakes",
+    "image": "../../assets/photos/video-butterfly-blue-yellow-cupcakes.jpg",
+    "alt": "Cupcakes with blue roses, yellow tulips and a gold butterfly on a woven tray",
+    "video": "butterfly-blue-yellow-cupcakes",
+    "order": 15
   },
   {
     "id": "lavender-roses-overhead",
@@ -37,7 +138,24 @@
     "category": "celebrations",
     "image": "../../assets/photos/cake-lavender-roses-overhead.jpg",
     "alt": "Overhead view of an ivory cake with clusters of lavender buttercream roses and a gold Happy Birthday topper",
-    "featured": true
+    "featured": true,
+    "order": 16
+  },
+  {
+    "id": "cupcakes-raspberry-blooms",
+    "title": "Raspberry blooms",
+    "category": "cupcakes",
+    "image": "../../assets/photos/cupcakes-raspberry-blooms.jpg",
+    "alt": "Close view of cupcakes piped with raspberry roses, chrysanthemums and blue blossoms",
+    "order": 17
+  },
+  {
+    "id": "cupcakes-jewel-roses",
+    "title": "Jewel-tone roses",
+    "category": "cupcakes",
+    "image": "../../assets/photos/cupcakes-jewel-roses-boxes.jpg",
+    "alt": "Two boxes of cupcakes with deep pink and navy roses, tulips and succulents",
+    "order": 18
   },
   {
     "id": "lavender-roses-butterfly",
@@ -45,7 +163,25 @@
     "category": "celebrations",
     "image": "../../assets/photos/cake-lavender-roses-butterfly.jpg",
     "alt": "Lavender buttercream roses with a gold acrylic butterfly on an ivory cake",
-    "featured": false
+    "featured": false,
+    "order": 19
+  },
+  {
+    "id": "mixed-bloom-cupcakes-video",
+    "title": "Mixed bloom box",
+    "category": "cupcakes",
+    "image": "../../assets/photos/video-mixed-bloom-cupcakes.jpg",
+    "alt": "Box of cupcakes with peach, magenta and lilac roses and chrysanthemums",
+    "video": "mixed-bloom-cupcakes",
+    "order": 20
+  },
+  {
+    "id": "cupcakes-pastel-roses",
+    "title": "Pastel roses",
+    "category": "cupcakes",
+    "image": "../../assets/photos/cupcakes-pastel-roses-dozen.jpg",
+    "alt": "Twelve cupcakes in pastel pink, yellow and lilac roses and tiny blossoms",
+    "order": 21
   },
   {
     "id": "lavender-roses-detail",
@@ -53,7 +189,25 @@
     "category": "celebrations",
     "image": "../../assets/photos/cake-lavender-roses-detail.jpg",
     "alt": "Close-up of piped lavender roses, green leaves and a gold butterfly",
-    "featured": false
+    "featured": false,
+    "order": 22
+  },
+  {
+    "id": "cupcakes-bouquet-box",
+    "title": "Cupcake bouquet box",
+    "category": "cupcakes",
+    "image": "../../assets/photos/cupcakes-bouquet-box.jpg",
+    "alt": "Gift box of cupcakes arranged as a bouquet with ivory roses and blue buds, wrapped in blush paper",
+    "order": 23
+  },
+  {
+    "id": "red-rose-cupcakes-video",
+    "title": "Red roses and butterflies",
+    "category": "cupcakes",
+    "image": "../../assets/photos/video-red-rose-butterfly-cupcakes.jpg",
+    "alt": "Box of red and pink rose cupcakes with small pink butterflies",
+    "video": "red-rose-butterfly-cupcakes",
+    "order": 24
   },
   {
     "id": "lavender-roses-top",
@@ -61,7 +215,24 @@
     "category": "celebrations",
     "image": "../../assets/photos/cake-lavender-roses-top.jpg",
     "alt": "Ivory birthday cake ringed with lavender roses on a marble counter",
-    "featured": false
+    "featured": false,
+    "order": 25
+  },
+  {
+    "id": "cupcakes-red-roses-gift",
+    "title": "Red rose gift box",
+    "category": "cupcakes",
+    "image": "../../assets/photos/cupcakes-red-roses-gift.jpg",
+    "alt": "Clear gift box of red rose cupcakes tied with a ribbon beside a vase of red roses",
+    "order": 26
+  },
+  {
+    "id": "cupcakes-autumn-pumpkins",
+    "title": "Autumn pumpkins",
+    "category": "cupcakes",
+    "image": "../../assets/photos/cupcakes-autumn-pumpkins.jpg",
+    "alt": "Box of autumn cupcakes piped as orange pumpkins, burgundy mums and peach roses",
+    "order": 27
   },
   {
     "id": "lilac-butterflies-gold",
@@ -69,7 +240,26 @@
     "category": "celebrations",
     "image": "../../assets/photos/cake-lilac-butterflies-gold.jpg",
     "alt": "Lilac cake with a gold-painted edge, white and gold butterflies, gold spheres and a Happy Birthday hoop topper",
-    "featured": true
+    "featured": true,
+    "order": 28
+  },
+  {
+    "id": "blush-bloom-box-video",
+    "title": "Blush bloom box",
+    "category": "cupcakes",
+    "image": "../../assets/photos/video-blush-bloom-box.jpg",
+    "alt": "Box of blush tulip, rose and daisy cupcakes with a pink lace butterfly",
+    "video": "blush-bloom-box",
+    "order": 29
+  },
+  {
+    "id": "pink-rose-spread-video",
+    "title": "Pink rose spread",
+    "category": "cupcakes",
+    "image": "../../assets/photos/video-pink-rose-spread.jpg",
+    "alt": "Overhead pan across cupcakes piped as pink and coral roses",
+    "video": "pink-rose-spread",
+    "order": 30
   },
   {
     "id": "first-birthday-butterflies",
@@ -77,7 +267,26 @@
     "category": "celebrations",
     "image": "../../assets/photos/cake-first-birthday-butterflies.jpg",
     "alt": "Two-tier ivory cake with pink butterflies and a One topper in front of a balloon arch",
-    "featured": false
+    "featured": false,
+    "order": 31
+  },
+  {
+    "id": "bold-rose-boxes-video",
+    "title": "Bold sunset roses",
+    "category": "cupcakes",
+    "image": "../../assets/photos/video-bold-rose-boxes.jpg",
+    "alt": "Boxes of cupcakes in bold yellow, orange, red and slate roses",
+    "video": "bold-rose-boxes",
+    "order": 32
+  },
+  {
+    "id": "vintage-heart-video",
+    "title": "Vintage heart cake",
+    "category": "celebrations",
+    "image": "../../assets/photos/video-vintage-heart-cake.jpg",
+    "alt": "Pink heart-shaped cake with vintage piping, ivory roses and a gold Happy Birthday topper",
+    "video": "vintage-heart-cake",
+    "order": 33
   },
   {
     "id": "spring-tulips-mums",
@@ -85,7 +294,25 @@
     "category": "cupcakes",
     "image": "../../assets/photos/cupcakes-spring-tulips-mums.jpg",
     "alt": "Overhead spread of cupcakes piped with pink tulips, yellow mums, roses and lavender blooms",
-    "featured": true
+    "featured": true,
+    "order": 34
+  },
+  {
+    "id": "vintage-heart-pink",
+    "title": "Vintage pink heart cake",
+    "category": "celebrations",
+    "image": "../../assets/photos/cake-vintage-heart-pink.jpg",
+    "alt": "Pink heart-shaped cake with ruffled vintage piping and ivory buttercream roses",
+    "featured": true,
+    "order": 35
+  },
+  {
+    "id": "teddy-bear-cupcakes",
+    "title": "Teddy bear cake and cupcakes",
+    "category": "celebrations",
+    "image": "../../assets/photos/cupcakes-teddy-bear.jpg",
+    "alt": "White cupcakes with chocolate teddy bear toppers beside a teddy bear cake",
+    "order": 36
   },
   {
     "id": "box-roses-tulips",
@@ -93,7 +320,8 @@
     "category": "cupcakes",
     "image": "../../assets/photos/cupcakes-box-roses-tulips.jpg",
     "alt": "Gift box of twelve cupcakes piped with pink roses, tulips and yellow mums",
-    "featured": false
+    "featured": false,
+    "order": 37
   },
   {
     "id": "box-pink-yellow",
@@ -101,7 +329,8 @@
     "category": "cupcakes",
     "image": "../../assets/photos/cupcakes-box-pink-yellow.jpg",
     "alt": "Close view of a box of pink tulip, rose and yellow chrysanthemum cupcakes",
-    "featured": false
+    "featured": false,
+    "order": 38
   },
   {
     "id": "dozen-blooms",
@@ -109,7 +338,8 @@
     "category": "cupcakes",
     "image": "../../assets/photos/cupcakes-dozen-blooms.jpg",
     "alt": "Twelve cupcakes in pink, yellow and blush piped flowers",
-    "featured": false
+    "featured": false,
+    "order": 39
   },
   {
     "id": "tulip-closeup",
@@ -117,7 +347,8 @@
     "category": "cupcakes",
     "image": "../../assets/photos/cupcakes-tulip-closeup.jpg",
     "alt": "Close-up of cupcakes with ivory buttercream tulips, green leaves and sage roses",
-    "featured": true
+    "featured": true,
+    "order": 40
   },
   {
     "id": "tulip-rose-detail",
@@ -125,7 +356,8 @@
     "category": "cupcakes",
     "image": "../../assets/photos/cupcakes-tulip-rose-detail.jpg",
     "alt": "Detail of piped ivory tulips beside a sage green buttercream rose",
-    "featured": false
+    "featured": false,
+    "order": 41
   },
   {
     "id": "sage-box",
@@ -133,7 +365,8 @@
     "category": "cupcakes",
     "image": "../../assets/photos/cupcakes-sage-box.jpg",
     "alt": "Open box of cupcakes alternating sage roses and ivory tulip bouquets",
-    "featured": false
+    "featured": false,
+    "order": 42
   },
   {
     "id": "sage-roses-tulips",
@@ -141,7 +374,8 @@
     "category": "cupcakes",
     "image": "../../assets/photos/cupcakes-sage-roses-tulips.jpg",
     "alt": "Sage buttercream roses and ivory tulip cupcakes in a white box",
-    "featured": false
+    "featured": false,
+    "order": 43
   },
   {
     "id": "ivory-tulips",
@@ -149,7 +383,8 @@
     "category": "cupcakes",
     "image": "../../assets/photos/cupcakes-ivory-tulips.jpg",
     "alt": "Cupcakes topped with clusters of ivory tulips and green leaves",
-    "featured": false
+    "featured": false,
+    "order": 44
   },
   {
     "id": "coral-blooms",
@@ -157,7 +392,8 @@
     "category": "cupcakes",
     "image": "../../assets/photos/cupcakes-coral-blooms.jpg",
     "alt": "Coral and orange cupcakes piped as roses, dahlias and chrysanthemums on marble",
-    "featured": false
+    "featured": false,
+    "order": 45
   },
   {
     "id": "autumn-blooms",
@@ -165,6 +401,25 @@
     "category": "cupcakes",
     "image": "../../assets/photos/cupcakes-autumn-blooms.jpg",
     "alt": "Cupcakes in rust, coral and peach piped as roses, dahlias and pumpkins",
-    "featured": false
+    "featured": false,
+    "order": 46
+  },
+  {
+    "id": "coral-cupcakes-video",
+    "title": "Coral dahlias and roses",
+    "category": "cupcakes",
+    "image": "../../assets/photos/video-coral-cupcakes.jpg",
+    "alt": "Slow pan across coral cupcakes piped as roses, dahlias and chrysanthemums",
+    "video": "coral-cupcakes",
+    "order": 47
+  },
+  {
+    "id": "sage-box-video",
+    "title": "Sage roses and ivory tulips",
+    "category": "cupcakes",
+    "image": "../../assets/photos/video-sage-cupcake-box.jpg",
+    "alt": "Slow pan across a box of sage rose and ivory tulip cupcakes",
+    "video": "sage-cupcake-box",
+    "order": 48
   }
 ]

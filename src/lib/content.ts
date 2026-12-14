@@ -32,7 +32,9 @@ export async function getGallery(category?: GalleryCategory) {
     category ? item.data.category === category : true,
   );
   return items.sort(
-    (a, b) => (b.data.postedOn?.getTime() ?? 0) - (a.data.postedOn?.getTime() ?? 0),
+    (a, b) =>
+      a.data.order - b.data.order ||
+      (b.data.postedOn?.getTime() ?? 0) - (a.data.postedOn?.getTime() ?? 0),
   );
 }
 

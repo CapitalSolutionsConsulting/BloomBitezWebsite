@@ -55,6 +55,10 @@ const gallery = defineCollection({
       /** Instagram post this photo came from, for provenance/permission tracking. */
       source: z.url().optional(),
       postedOn: z.coerce.date().optional(),
+      /** Clip name under /media (mp4 + webm); `image` is then its poster frame. */
+      video: z.string().optional(),
+      /** Display position in the gallery (lower first). */
+      order: z.number().int().default(999),
     }),
 });
 

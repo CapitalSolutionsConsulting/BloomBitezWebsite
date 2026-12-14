@@ -7,11 +7,20 @@ const items = await getGallery();
 const categories = Object.entries(galleryCategoryLabels) as [GalleryCategory, string][];
 const large = await Promise.all(
   items.map((item) =>
-    getImage({
-      src: item.data.image,
-      width: Math.min(2000, item.data.image.width),
-      format: 'webp',
-    }),
+    item.data.video
+      ? undefined
+      : getImage({
+          src: item.data.image,
+          width: Math.min(2000, item.data.image.width),
+          format: 'webp',
+        }),
+  ),
+);
+const posters = await Promise.all(
+  items.map((item) =>
+    item.data.video
+      ? getImage({ src: item.data.image, width: 720, format: 'webp', quality: 75 })
+      : undefined,
   ),
 );
 ---
@@ -32,25 +41,46 @@ const large = await Promise.all(
   <ul class="mt-10 columns-2 gap-3 md:columns-3 md:gap-5 xl:columns-4">
     {items.map((item, i) => (
       <li class="mb-3 break-inside-avoid md:mb-5" data-category={item.data.category}>
-        <button
-          type="button"
-          class="group block w-full text-left"
-          data-lightbox-src={large[i]?.src}
-          data-lightbox-alt={item.data.alt}
-          data-lightbox-title={item.data.title}
-          aria-label={`View larger: ${item.data.title}`}
-        >
-          <BloomImage
-            src={item.data.image}
-            alt={item.data.alt}
-            sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw"
-            widths={[360, 540, 720, 1080]}
-            reveal="fade"
-            class="bloom-image--bare"
-            imgClass="transition-transform duration-700 ease-(--ease-bloom) group-hover:scale-[1.03]"
-          />
-          <span class="mt-2 block text-sm text-muted">{item.data.title}</span>
-        </button>
+        {item.data.video ? (
+          <figure>
+            <div class="bloom-image bloom-image--bare relative aspect-[9/16] overflow-hidden rounded-(--radius-image) bg-blush">
+              <video
+                class="h-full w-full object-cover"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster={posters[i]?.src}
+                aria-label={item.data.alt}
+                data-reel
+              >
+                <source src={`/media/${item.data.video}.webm`} type="video/webm" />
+                <source src={`/media/${item.data.video}.mp4`} type="video/mp4" />
+              </video>
+            </div>
+            <figcaption class="mt-2 block text-sm text-muted">{item.data.title}</figcaption>
+          </figure>
+        ) : (
+          <button
+            type="button"
+            class="group block w-full text-left"
+            data-lightbox-src={large[i]?.src}
+            data-lightbox-alt={item.data.alt}
+            data-lightbox-title={item.data.title}
+            aria-label={`View larger: ${item.data.title}`}
+          >
+            <BloomImage
+              src={item.data.image}
+              alt={item.data.alt}
+              sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw"
+              widths={[360, 540, 720, 1080]}
+              reveal="fade"
+              class="bloom-image--bare"
+              imgClass="transition-transform duration-700 ease-(--ease-bloom) group-hover:scale-[1.03]"
+            />
+            <span class="mt-2 block text-sm text-muted">{item.data.title}</span>
+          </button>
+        )}
       </li>
     ))}
   </ul>
@@ -87,6 +117,9 @@ const large = await Promise.all(
 </div>
 
 <script>
+  import { initAutoplayVideos } from '../../scripts/autoplay-videos';
+  initAutoplayVideos();
+
   document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
     const chips = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
     const items = Array.from(root.querySelectorAll<HTMLLIElement>('li[data-category]'));
@@ -108,7 +141,7 @@ const large = await Promise.all(
           if (show) shown++;
           li.querySelector('[data-reveal]')?.classList.add('is-visible');
         });
-        if (status) status.textContent = `Showing ${shown} photos`;
+        if (status) status.textContent = `Showing ${shown} photos and videos`;
       }),
     );
 
@@ -117,7 +150,10 @@ const large = await Promise.all(
       root.querySelector<HTMLButtonElement>(`[data-filter="${CSS.escape(initial)}"]`)?.click();
 
     const visible = () =>
-      items.filter((li) => !li.hidden).map((li) => li.querySelector<HTMLButtonElement>('button')!);
+      items
+        .filter((li) => !li.hidden)
+        .map((li) => li.querySelector<HTMLButtonElement>('button'))
+        .filter((b): b is HTMLButtonElement => b !== null);
 
     const show = (i: number) => {
       const list = visible();

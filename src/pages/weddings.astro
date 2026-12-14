@@ -4,12 +4,17 @@ import BloomImage from '../components/media/BloomImage.astro';
 import Button from '../components/ui/Button.astro';
 import SplitFeature from '../components/sections/SplitFeature.astro';
 import BookCTA from '../components/sections/BookCTA.astro';
+import VideoReel from '../components/sections/VideoReel.astro';
+import reelLace from '../assets/photos/video-wedding-lace-roses-cake.jpg';
+import reelTextured from '../assets/photos/video-wedding-textured-cake.jpg';
+import reelShower from '../assets/photos/video-bridal-shower-cupcakes.jpg';
 import { getGallery, getSiteSettings } from '../lib/content';
 import { breadcrumbSchema } from '../lib/schema';
 import hero from '../assets/photos/cake-vintage-lambeth-tiers.jpg';
 import lambeth from '../assets/photos/cake-vintage-lambeth-ivory.jpg';
 
-const [weddings, settings] = await Promise.all([getGallery('weddings'), getSiteSettings()]);
+const [weddingItems, settings] = await Promise.all([getGallery('weddings'), getSiteSettings()]);
+const weddings = weddingItems.filter((w) => !w.data.video);
 const site = Astro.site!;
 const steps = [
   {
@@ -103,7 +108,32 @@ const steps = [
     </Button>
   </SplitFeature>
 
-  <section class="section pt-0" aria-labelledby="wedding-gallery">
+  <VideoReel
+    eyebrow="Weddings in motion"
+    title="Tiers, lace and bridal cupcakes"
+    clips={[
+      {
+        name: 'wedding-lace-roses-cake',
+        poster: reelLace,
+        label: 'Slow turn around an ivory lace-textured cake with dusty pink roses and gold leaves',
+        caption: 'Lace and dusty roses',
+      },
+      {
+        name: 'wedding-textured-cake',
+        poster: reelTextured,
+        label: 'Slow turn around a two-tier ivory textured cake with gold leaf and ivory roses',
+        caption: 'Textured tiers, ivory roses',
+      },
+      {
+        name: 'bridal-shower-cupcakes',
+        poster: reelShower,
+        label: 'Boxes of lilac and gold cupcakes with butterflies and Team Bride and Love toppers',
+        caption: 'Bridal shower cupcakes',
+      },
+    ]}
+  />
+
+  <section class="section" aria-labelledby="wedding-gallery">
     <div class="container-wide">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <h2 id="wedding-gallery" class="text-h2" data-split>
@@ -114,7 +144,7 @@ const steps = [
         </Button>
       </div>
       <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {weddings.slice(0, 3).map((w) => (
+        {weddings.slice(0, 6).map((w) => (
           <li>
             <BloomImage
               src={w.data.image}

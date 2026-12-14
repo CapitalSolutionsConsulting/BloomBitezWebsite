@@ -10,8 +10,8 @@ import Button from '../components/ui/Button.astro';
 import Ornament from '../components/brand/Ornament.astro';
 import Marquee from '../components/sections/Marquee.astro';
 import VideoReel from '../components/sections/VideoReel.astro';
-import reelCoral from '../assets/photos/video-coral-cupcakes.jpg';
-import reelSage from '../assets/photos/video-sage-cupcake-box.jpg';
+import reelButterfly from '../assets/photos/video-butterfly-blue-yellow-cupcakes.jpg';
+import reelHeart from '../assets/photos/video-vintage-heart-cake.jpg';
 import reelLavender from '../assets/photos/video-lavender-rose-cake-detail.jpg';
 import TestimonialQuote from '../components/sections/TestimonialQuote.astro';
 import { getCreations, getSiteSettings, getTestimonials } from '../lib/content';
@@ -123,16 +123,16 @@ const site = Astro.site!;
     title="Watch the petals come to life"
     clips={[
       {
-        name: 'coral-cupcakes',
-        poster: reelCoral,
-        label: 'Slow pan across coral cupcakes piped as roses, dahlias and chrysanthemums',
-        caption: 'Coral dahlias and roses',
+        name: 'butterfly-blue-yellow-cupcakes',
+        poster: reelButterfly,
+        label: 'Cupcakes with blue roses, yellow tulips and a gold butterfly on a woven tray',
+        caption: 'Blue roses, yellow tulips',
       },
       {
-        name: 'sage-cupcake-box',
-        poster: reelSage,
-        label: 'Slow pan across a box of sage rose and ivory tulip cupcakes',
-        caption: 'Sage roses and ivory tulips',
+        name: 'vintage-heart-cake',
+        poster: reelHeart,
+        label: 'Pink heart-shaped cake with vintage piping and ivory buttercream roses',
+        caption: 'Vintage heart, ivory roses',
       },
       {
         name: 'lavender-rose-cake-detail',

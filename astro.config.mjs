@@ -95,7 +95,14 @@ export default defineConfig({
         access: 'public',
         optional: true,
       }),
-      PUBLIC_BOOKING_URL: envField.string({ context: 'client', access: 'public', optional: true }),
+      // Bloom Bitez Square Appointments booking site. A Cloudflare build variable overrides it.
+      PUBLIC_BOOKING_URL: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+        default:
+          'https://book.squareup.com/appointments/2ms8f5amh8pbq2/location/L1T4Z9QWM7W1D/services',
+      }),
       PUBLIC_BOOKING_WIDGET_SRC: envField.string({
         context: 'client',
         access: 'public',

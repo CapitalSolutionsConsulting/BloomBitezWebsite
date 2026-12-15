@@ -23,36 +23,36 @@
   {
     "id": "lead-time",
     "order": 10,
-    "status": "draft",
+    "status": "published",
     "question": "How far in advance should I order?",
-    "answer": "TO CONFIRM WITH CLIENT: lead times for cupcakes, celebration cakes and wedding cakes."
+    "answer": "Every order needs at least 5 days' notice. For large gatherings, we recommend ordering a week ahead."
   },
   {
     "id": "deposit",
     "order": 11,
-    "status": "draft",
+    "status": "published",
     "question": "How much is the deposit, and is it refundable?",
-    "answer": "TO CONFIRM WITH CLIENT: deposit amount per order type and refund rules."
+    "answer": "A $100 deposit holds a cake order and a $50 deposit holds a cupcake order (half dozen or dozen). You pay it online when you book. The deposit is refundable if you cancel at least 3 days before pickup."
   },
   {
     "id": "pickup-delivery",
     "order": 12,
-    "status": "draft",
-    "question": "Do you deliver?",
-    "answer": "TO CONFIRM WITH CLIENT: pickup location/area and delivery options."
+    "status": "published",
+    "question": "Do you deliver, and where is pickup?",
+    "answer": "Pickup is from 317 Chamomile Way in Ottawa. Delivery is available for an extra fee that depends on the distance and the time of day, including peak traffic hours. The balance is due 1 hour before pickup, or on delivery."
   },
   {
     "id": "allergens",
     "order": 13,
-    "status": "draft",
+    "status": "published",
     "question": "Do you offer allergy-friendly options?",
-    "answer": "TO CONFIRM WITH CLIENT: dietary options and allergen statement."
+    "answer": "Our cakes and icing are made with egg and dairy. Please tell us about any allergies before you order so we can talk it through with you."
   },
   {
     "id": "flavours",
     "order": 14,
-    "status": "draft",
+    "status": "published",
     "question": "What flavours do you offer?",
-    "answer": "TO CONFIRM WITH CLIENT: flavour and filling menu (one confirmed so far: lemon cake with mango passion fruit filling)."
+    "answer": "Vanilla Petal (classic or French vanilla), White Blossom (white cake), Golden Hour (golden butter cake, with a lower-sugar option), Midnight Fudge (chocolate fudge), Velvet Rose (red velvet) and Confetti Garden (vanilla cake with rainbow bits). See the full descriptions on the Creations page."
   }
 ]

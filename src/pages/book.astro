@@ -5,7 +5,6 @@ import BookingSteps from '../components/sections/BookingSteps.astro';
 import BookingEmbed from '../components/booking/BookingEmbed.astro';
 import FaqAccordion from '../components/sections/FaqAccordion.astro';
 import EnquiryForm from '../components/forms/EnquiryForm.astro';
-import Placeholder from '../components/ui/Placeholder.astro';
 import { getPublishedFaqs } from '../lib/content';
 import { breadcrumbSchema, faqSchema } from '../lib/schema';
 
@@ -40,10 +39,26 @@ const site = Astro.site!;
       </div>
       <aside class="space-y-4 lg:col-span-4" aria-label="Before you book">
         <h2 class="text-h3">Good to know</h2>
-        <Placeholder label="Lead times and deposits to confirm">
-          How far ahead to book, the deposit for each order type, and pickup or delivery details
-          will be listed here.
-        </Placeholder>
+        <ul class="space-y-3 text-muted">
+          <li>
+            <strong class="text-ink">5 days' notice</strong> for every order, and a week for large
+            gatherings.
+          </li>
+          <li>
+            <strong class="text-ink">Deposit:</strong> $100 for cakes, $50 for a half dozen or dozen
+            cupcakes, refundable up to 3 days before pickup.
+          </li>
+          <li>
+            <strong class="text-ink">Balance</strong> due 1 hour before pickup, or on delivery.
+          </li>
+          <li>
+            <strong class="text-ink">Pickup</strong> from 317 Chamomile Way, Ottawa. Delivery is
+            extra and depends on distance and time of day.
+          </li>
+          <li>
+            <strong class="text-ink">Allergens:</strong> cakes and icing contain egg and dairy.
+          </li>
+        </ul>
         <p class="text-muted">
           Read our{' '}
           <a class="link-bloom" href="/policies">

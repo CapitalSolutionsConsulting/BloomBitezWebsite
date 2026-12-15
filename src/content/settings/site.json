@@ -7,6 +7,10 @@
     "city": "Ottawa",
     "region": "Ontario",
     "country": "CA",
-    "instagram": { "handle": "@bloombitez", "url": "https://www.instagram.com/bloombitez/" }
+    "instagram": {
+      "handle": "@bloombitez",
+      "url": "https://www.instagram.com/bloombitez/"
+    },
+    "email": "bloombitez@gmail.com"
   }
 ]

@@ -7,6 +7,7 @@ import Placeholder from '../components/ui/Placeholder.astro';
 import BookCTA from '../components/sections/BookCTA.astro';
 import { getCreations, getSiteSettings, render } from '../lib/content';
 import { breadcrumbSchema } from '../lib/schema';
+import { flavours } from '../data/flavours';
 
 const [creations, settings] = await Promise.all([getCreations(), getSiteSettings()]);
 const rendered = await Promise.all(
@@ -123,6 +124,32 @@ const site = Astro.site!;
       </div>
     </section>
   ))}
+
+  <section class="section" aria-labelledby="flavours-title" id="flavours">
+    <div class="container-content">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow">The menu</p>
+        <h2 id="flavours-title" class="mt-4 text-h2" data-split>
+          Our flavours
+        </h2>
+        <p class="mt-4 text-lead text-muted">
+          Every cake and cupcake is baked to order in your choice of flavour.
+        </p>
+      </div>
+      <dl class="mx-auto mt-12 grid max-w-4xl gap-x-12 gap-y-8 sm:grid-cols-2" data-reveal>
+        {flavours.map((f) => (
+          <div class="border-t border-gold/40 pt-5">
+            <dt class="font-display text-h3">{f.name}</dt>
+            <dd class="mt-1 text-sm tracking-wide text-gold-deep">{f.base}</dd>
+            <dd class="mt-2 text-muted">{f.description}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mx-auto mt-10 max-w-2xl text-center text-sm text-muted">
+        Cakes and icing contain egg and dairy.
+      </p>
+    </div>
+  </section>
 
   <BookCTA />
 </BaseLayout>

@@ -1,9 +1,10 @@
 ---
 title: About Bloom Bitez
-description: Bloom Bitez is an Ottawa cake studio known for hand-piped buttercream flowers, custom cakes and floral cupcakes.
-draft: true
+description: Bloom Bitez is Sofia's Ottawa cake studio, known for hand-piped buttercream flowers, custom cakes and floral cupcakes.
 ---
 
-Bloom Bitez makes floral cupcakes and custom cakes in Ottawa, Ontario. The signature is buttercream flowers piped by hand, one petal at a time: roses, tulips, dahlias and peonies in colours chosen for each celebration.
+Bloom Bitez began in Sofia's kitchen. A mother with a lifelong love of baking and art, she started piping flowers onto her cakes and cupcakes and found that the two passions belonged together.
 
-Every order is designed around the occasion, from a child's first birthday to an intimate wedding.
+What started as a few elegant designs for family and friends grew into Bloom Bitez, built one order at a time while she juggled school and motherhood. Today every bloom is still piped by hand, petal by petal: roses, tulips, dahlias and peonies in colours chosen for each celebration.
+
+Whether it's a child's first birthday or an intimate wedding, Sofia designs each order around the people and the moment it's made for.

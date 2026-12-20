@@ -67,7 +67,7 @@ src/
     server/                 Turnstile verification, email rendering/sending
     site.ts                 Navigation
   pages/                    /, /creations, /weddings, /gallery, /about, /book, /contact,
-                            /policies, /privacy, 404, robots.txt
+                            /policies, /privacy, /terms, 404, robots.txt
   styles/global.css         Tailwind + design tokens + motion
 cloudflare.config.ts        Worker name, compatibility date, secret declarations
 public/_headers             Security headers (merged with Astro's cache headers)

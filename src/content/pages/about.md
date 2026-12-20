@@ -1,6 +1,6 @@
 ---
 title: About Bloom Bitez
-description: Bloom Bitez is Sofia's Ottawa cake studio, known for hand-piped buttercream flowers, custom cakes and floral cupcakes.
+description: Meet Sofia, the Ottawa baker behind Bloom Bitez, and her hand-piped buttercream flowers, custom cakes and floral cupcakes for every celebration.
 ---
 
 Bloom Bitez began in Sofia's kitchen. A mother with a lifelong love of baking and art, she started piping flowers onto her cakes and cupcakes and found that the two passions belonged together.

@@ -1,6 +1,6 @@
 ---
 title: Booking & cancellation policy
-description: Notice, deposits, balance, pickup, delivery and cancellations for Bloom Bitez orders.
+description: "Bloom Bitez order policy: 5 days' notice, $100 cake and $50 cupcake deposits, balance, Ottawa pickup, delivery and 3-day cancellations."
 ---
 
 ## Notice

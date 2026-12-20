@@ -4,7 +4,11 @@ import Placeholder from '../components/ui/Placeholder.astro';
 import { getPage } from '../lib/content';
 
 export function getStaticPaths() {
-  return [{ params: { legal: 'policies' } }, { params: { legal: 'privacy' } }];
+  return [
+    { params: { legal: 'policies' } },
+    { params: { legal: 'privacy' } },
+    { params: { legal: 'terms' } },
+  ];
 }
 
 const { legal } = Astro.params;
@@ -16,6 +20,19 @@ const { Content } = page;
   <article class="container-text pt-14 pb-24 md:pt-24">
     <p class="eyebrow">Policies</p>
     <h1 class="mt-4 text-h1">{page.title}</h1>
+    {page.updated && (
+      <p class="mt-4 text-sm text-muted">
+        Last updated{' '}
+        <time datetime={page.updated.toISOString().slice(0, 10)}>
+          {page.updated.toLocaleDateString('en-CA', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            timeZone: 'UTC',
+          })}
+        </time>
+      </p>
+    )}
     {page.draft && (
       <div class="mt-8">
         <Placeholder label="Draft, awaiting client review">

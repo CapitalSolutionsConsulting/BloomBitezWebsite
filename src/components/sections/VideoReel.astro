@@ -40,6 +40,7 @@ const posters = await Promise.all(
     <ul
       class="reel -mx-[clamp(1.25rem,4vw,2.5rem)] mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1.25rem,4vw,2.5rem)] pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:px-0"
       aria-label="Studio clips"
+      tabindex="0"
     >
       {clips.map((clip, i) => (
         <li
